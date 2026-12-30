@@ -1,0 +1,33 @@
+# Build output and local tools
+node_modules/
+dist/
+.vercel/
+.openai/
+.venv/
+__pycache__/
+*.log
+.DS_Store
+
+# Credentials and private recordings
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+data/
+*.wav
+*.webm
+*.m4a
+qa-profile-*/
+
+# Downloaded weights, datasets and generated test files
+models/
+portable/
+*.parquet
+*.voxa
+lecture-bench/chrome/gtcrn.mjs
+lecture-bench/chrome/route.mjs
+lecture-bench/chrome/*-rerun.json
+lecture-bench/browser/
+lecture-bench/additional/

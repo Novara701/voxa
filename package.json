@@ -1,0 +1,34 @@
+{
+  "name": "voxa-recorder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node precache.mjs",
+    "preview": "vite preview",
+    "serve": "node server/index.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@huggingface/transformers": "3.8.1",
+    "@sapphi-red/gtcrn-wasm": "0.0.3",
+    "@sapphi-red/web-noise-suppressor": "0.4.2",
+    "docx": "^9.5.1",
+    "jspdf": "4.2.1",
+    "lucide-react": "^0.511.0",
+    "pg": "^8.16.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.4.1"
+  },
+  "overrides": {
+    "sharp": "^0.35.5",
+    "tar": "^8.2.1"
+  }
+}

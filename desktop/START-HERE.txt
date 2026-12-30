@@ -1,0 +1,64 @@
+VOXA    |    Offline lecture recorder
+
+1. Extract the entire ZIP. Keep the app folder next to the launchers.
+2. Start the launcher for this computer. No account, package installation or
+   internet connection is needed for recording and English transcription.
+
+   Windows x64                 Double-click Voxa-Windows.exe
+   Linux x64                   Run ./Voxa-linux-amd64
+   Mac with Apple silicon      Run ./Voxa-darwin-arm64 in Terminal
+   Mac with Intel processor    Run ./Voxa-darwin-amd64 in Terminal
+
+   Use a terminal in this extracted folder for the commands above. If your
+   extractor omits the executable bit, restore it on Linux with
+   chmod +x Voxa-linux-amd64 or on macOS with chmod +x and the launcher name.
+   The programs are unsigned. If your computer restricts unsigned software,
+   use the web edition or ask your administrator. Linux x64 was tested.
+   The Windows and Mac launchers were cross-compiled and are untested.
+
+3. Keep the launcher open. It serves the app only to this computer. If your
+   default browser does not open, enter http://127.0.0.1:43873/ in Chrome.
+   This address works without mobile data, Wi-Fi or an internet connection.
+   Use a normal browser profile. Wait for Ready offline before recording.
+   If the browser already saved a previous release, reload once after launch.
+
+4. Allow the microphone when prompted. For a busy classroom, put the device
+   near the lecturer with permission. Start with Lecture mode, Whisper Base
+   and Adaptive filtering. Add only relevant names in Recording settings.
+   Try Whisper Tiny if live text falls behind. Base and Tiny are included.
+   Record only saves audio for transcription later. Keep your screen awake.
+
+   To focus on the lecturer, open Lecturer focus and load the included
+   filter. With permission, sample the lecturer speaking alone for 5 seconds
+   or choose a short recording. Turn on lecturer focus. The voice profile
+   stays in memory for this tab. Repeat setup after closing or reloading it.
+   The optional room check measures 3 seconds of room noise before the voice
+   sample. Move closer if the lecturer barely rises above the room.
+
+   For a longer class, select Transcribe later. Open the saved lecture,
+   choose the voice and select Transcribe with lecturer focus. You can
+   switch between original and filtered playback and save the filtered WAV.
+   Compare transcripts keeps your last version when the words change.
+
+   Whisper Small is an optional larger model for laptops. It can run much
+   slower than the class. To use it without a download on this computer,
+   open Offline setup, select Whisper Small and import Voxa-Small.voxa.
+   This separate file is optional and is not included in this folder.
+
+5. Compare Reduce background noise with the original in a saved recording.
+   Strong filtering can distort speech. Check numbers, names and quotations.
+   No setting guarantees isolation when people speak at the same time.
+   Optional speaker matching needs a separate online model download once.
+   It is not required for recordings, noise reduction or speech recognition.
+
+6. Save important recordings and transcripts to files before clearing site
+   data or changing devices. Recordings stay in your current browser profile,
+   not in this folder. The web edition and desktop edition have separate
+   libraries. Use Save model file in Offline setup to transfer a speech model
+   to another device with the web app installed.
+
+7. Stop recording and wait for saving to finish. Close the app, then press
+   Ctrl+C in the launcher window to stop the local server.
+
+Software and model credits are in app/notices.txt, app/apache-2.0.txt,
+app/font-license.txt and GO-NOTICES.txt.
