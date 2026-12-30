@@ -1,0 +1,1214 @@
+[
+  {
+    "model": "tiny.en",
+    "condition": "clean",
+    "words": 295,
+    "edits": 72,
+    "wer": 0.2440677966101695,
+    "inference_seconds": 15.814929848002066,
+    "clips": [
+      {
+        "row": 100,
+        "words": 9,
+        "edits": 3,
+        "seconds": 4.7909375,
+        "hypothesis": "David Acroid was casted in Hellhouse no Fury.",
+        "inference_seconds": 0.8192683659999602
+      },
+      {
+        "row": 101,
+        "words": 10,
+        "edits": 2,
+        "seconds": 5.2229375,
+        "hypothesis": "She graduated from Ambers Ali University with a law degree.",
+        "inference_seconds": 0.7301449730002787
+      },
+      {
+        "row": 102,
+        "words": 6,
+        "edits": 1,
+        "seconds": 3.1709375,
+        "hypothesis": "We all agree to come together.",
+        "inference_seconds": 0.667863380000199
+      },
+      {
+        "row": 105,
+        "words": 17,
+        "edits": 7,
+        "seconds": 6.6629375,
+        "hypothesis": "In the United Kingdom, life payes are appointed members of the peerage whose title is kind of being heritage.",
+        "inference_seconds": 0.6430624519998673
+      },
+      {
+        "row": 106,
+        "words": 14,
+        "edits": 4,
+        "seconds": 8.0309375,
+        "hypothesis": "candidate financial disclosures raised Barack Obama's estimated January cake to set $7 million.",
+        "inference_seconds": 0.5695897299992794
+      },
+      {
+        "row": 107,
+        "words": 22,
+        "edits": 8,
+        "seconds": 9.2189375,
+        "hypothesis": "This takes the shape of a long round arc, which is part high above and it's two ends apparently beyond your horizon.",
+        "inference_seconds": 0.6751400439998179
+      },
+      {
+        "row": 108,
+        "words": 12,
+        "edits": 3,
+        "seconds": 5.1509375,
+        "hypothesis": "It is 34 degrees with a chance of storms in our",
+        "inference_seconds": 0.630367295000724
+      },
+      {
+        "row": 109,
+        "words": 18,
+        "edits": 2,
+        "seconds": 8.0309375,
+        "hypothesis": "The couple publicly announced that they were beaten in June and announced their engagements on Twitter in January.",
+        "inference_seconds": 0.6654282039999089
+      },
+      {
+        "row": 110,
+        "words": 15,
+        "edits": 5,
+        "seconds": 7.4549375,
+        "hypothesis": "Western societies have gradually adopted mock-as-a-jodres goods in the workplace, school and leisure.",
+        "inference_seconds": 0.710483535000094
+      },
+      {
+        "row": 111,
+        "words": 11,
+        "edits": 1,
+        "seconds": 4.3589375,
+        "hypothesis": "Add your phone number so those your calling can recognize you.",
+        "inference_seconds": 0.6590488459996777
+      },
+      {
+        "row": 114,
+        "words": 17,
+        "edits": 3,
+        "seconds": 7.5989375,
+        "hypothesis": "From the new base in West flandale and the southwest Netherlands, they were reading the English channel.",
+        "inference_seconds": 0.6856366310003068
+      },
+      {
+        "row": 117,
+        "words": 10,
+        "edits": 1,
+        "seconds": 4.4669375,
+        "hypothesis": "If you need help, just ask what kind you do.",
+        "inference_seconds": 0.707107824000559
+      },
+      {
+        "row": 118,
+        "words": 10,
+        "edits": 1,
+        "seconds": 7.5269375,
+        "hypothesis": "To get started, just tell me the number of pleas.",
+        "inference_seconds": 0.6910277190008856
+      },
+      {
+        "row": 119,
+        "words": 5,
+        "edits": 0,
+        "seconds": 4.6109375,
+        "hypothesis": "My daughter loves homemade burgers.",
+        "inference_seconds": 0.6246170129998063
+      },
+      {
+        "row": 122,
+        "words": 23,
+        "edits": 5,
+        "seconds": 7.2749375,
+        "hypothesis": "It was agreed to combine the office into a single one that was to be held by Rulanun Aldi Obong",
+        "inference_seconds": 0.7032569980001426
+      },
+      {
+        "row": 123,
+        "words": 14,
+        "edits": 2,
+        "seconds": 6.5189375,
+        "hypothesis": "You may hear a single tone to verify music works through your class because.",
+        "inference_seconds": 0.6472000200001276
+      },
+      {
+        "row": 124,
+        "words": 13,
+        "edits": 4,
+        "seconds": 5.7269375,
+        "hypothesis": "Oba is the title of the B'Nin Kingdom's Paramance ruler in Edu Stit.",
+        "inference_seconds": 0.7289254349998373
+      },
+      {
+        "row": 125,
+        "words": 12,
+        "edits": 2,
+        "seconds": 5.9069375,
+        "hypothesis": "Taurus are enjoying fresh air in our pleasure gardens all year round.",
+        "inference_seconds": 0.6799094329999207
+      },
+      {
+        "row": 126,
+        "words": 10,
+        "edits": 0,
+        "seconds": 5.6549375,
+        "hypothesis": "Make a serious face and don't make anyone else laugh.",
+        "inference_seconds": 0.7151003899998614
+      },
+      {
+        "row": 128,
+        "words": 16,
+        "edits": 5,
+        "seconds": 5.2949375,
+        "hypothesis": "The club went on it all the far east as part of precision training.",
+        "inference_seconds": 0.5263242809996882
+      },
+      {
+        "row": 129,
+        "words": 7,
+        "edits": 4,
+        "seconds": 3.0989375,
+        "hypothesis": "Dance like I really might have bought something.",
+        "inference_seconds": 0.5293445840006825
+      },
+      {
+        "row": 130,
+        "words": 6,
+        "edits": 0,
+        "seconds": 3.1709375,
+        "hypothesis": "This is common with their women.",
+        "inference_seconds": 0.6107096280002224
+      },
+      {
+        "row": 131,
+        "words": 9,
+        "edits": 7,
+        "seconds": 6.5909375,
+        "hypothesis": "Opposal heat will you will you change a lot of popularity?",
+        "inference_seconds": 0.6647898299997905
+      },
+      {
+        "row": 132,
+        "words": 9,
+        "edits": 2,
+        "seconds": 3.3509375,
+        "hypothesis": "I use sure you want to leave this page",
+        "inference_seconds": 0.5305832370004282
+      }
+    ]
+  },
+  {
+    "model": "tiny.en",
+    "condition": "noisy",
+    "words": 295,
+    "edits": 128,
+    "wer": 0.43389830508474575,
+    "inference_seconds": 14.888896704002946,
+    "clips": [
+      {
+        "row": 100,
+        "words": 9,
+        "edits": 6,
+        "seconds": 4.7909375,
+        "hypothesis": "giving accurate was casted in hell past me for years.",
+        "inference_seconds": 0.6326825030000691
+      },
+      {
+        "row": 101,
+        "words": 10,
+        "edits": 2,
+        "seconds": 5.2229375,
+        "hypothesis": "She graduated from Ambers Ali University with a law degree.",
+        "inference_seconds": 0.6404805539996232
+      },
+      {
+        "row": 102,
+        "words": 6,
+        "edits": 1,
+        "seconds": 3.1709375,
+        "hypothesis": "We are all agreed to come together.",
+        "inference_seconds": 0.6392739430002621
+      },
+      {
+        "row": 105,
+        "words": 17,
+        "edits": 12,
+        "seconds": 6.6629375,
+        "hypothesis": "In the United Kingdom, life cares how pointless the members of the carriage whose types is kind of in their city.",
+        "inference_seconds": 0.6938581100002921
+      },
+      {
+        "row": 106,
+        "words": 14,
+        "edits": 9,
+        "seconds": 8.0309375,
+        "hypothesis": "Candidates financial disclosures raised by Obama estimated generated $7 million.",
+        "inference_seconds": 0.7084685310001078
+      },
+      {
+        "row": 107,
+        "words": 22,
+        "edits": 11,
+        "seconds": 9.2189375,
+        "hypothesis": "This did the shape of a long round up with its top eye above and two ends of the rectum behind the wagon.",
+        "inference_seconds": 0.686707449000096
+      },
+      {
+        "row": 108,
+        "words": 12,
+        "edits": 5,
+        "seconds": 5.1509375,
+        "hypothesis": "It is 34 degrees with a chance of stone in a war.",
+        "inference_seconds": 0.6900151459994959
+      },
+      {
+        "row": 109,
+        "words": 18,
+        "edits": 1,
+        "seconds": 8.0309375,
+        "hypothesis": "The couple publicly announced that they were dating in June and announced engagement on Twitter in January.",
+        "inference_seconds": 0.717184078000173
+      },
+      {
+        "row": 110,
+        "words": 15,
+        "edits": 7,
+        "seconds": 7.4549375,
+        "hypothesis": "Western societies have gradually adopted more god-dressed roots in the wild place in school and nature.",
+        "inference_seconds": 0.7254735820006317
+      },
+      {
+        "row": 111,
+        "words": 11,
+        "edits": 6,
+        "seconds": 4.3589375,
+        "hypothesis": "Add your phone on by your toes your calling and recognize you",
+        "inference_seconds": 0.6526811600006113
+      },
+      {
+        "row": 114,
+        "words": 17,
+        "edits": 7,
+        "seconds": 7.5989375,
+        "hypothesis": "From the new base in West London at the South West Netherlands, there were reading the English channel.",
+        "inference_seconds": 0.6594739969996226
+      },
+      {
+        "row": 117,
+        "words": 10,
+        "edits": 0,
+        "seconds": 4.4669375,
+        "hypothesis": "If you need help, just ask what can you do?",
+        "inference_seconds": 0.6573994099999254
+      },
+      {
+        "row": 118,
+        "words": 10,
+        "edits": 5,
+        "seconds": 7.5269375,
+        "hypothesis": "So get started just tell me if the no work pleads.",
+        "inference_seconds": 0.5361322919998202
+      },
+      {
+        "row": 119,
+        "words": 5,
+        "edits": 2,
+        "seconds": 4.6109375,
+        "hypothesis": "My daughter loves food meat burgers.",
+        "inference_seconds": 0.3303462089997993
+      },
+      {
+        "row": 122,
+        "words": 23,
+        "edits": 15,
+        "seconds": 7.2749375,
+        "hypothesis": "It was agreed to convey the office in place to go once I was today out by Rulanun and the Opong.",
+        "inference_seconds": 0.37739302800036967
+      },
+      {
+        "row": 123,
+        "words": 14,
+        "edits": 2,
+        "seconds": 6.5189375,
+        "hypothesis": "You may hear a single tone to verify music works through your hospital.",
+        "inference_seconds": 0.5093469120001828
+      },
+      {
+        "row": 124,
+        "words": 13,
+        "edits": 8,
+        "seconds": 5.7269375,
+        "hypothesis": "All by the title of the Bimin Kingdom's paramontum la in a biz yup",
+        "inference_seconds": 0.43044221400032256
+      },
+      {
+        "row": 125,
+        "words": 12,
+        "edits": 3,
+        "seconds": 5.9069375,
+        "hypothesis": "Toes are enjoying fresh air in our pressure gardens all year round.",
+        "inference_seconds": 0.5902271190007014
+      },
+      {
+        "row": 126,
+        "words": 10,
+        "edits": 0,
+        "seconds": 5.6549375,
+        "hypothesis": "Make a serious face and don't make anyone else laugh.",
+        "inference_seconds": 0.6561159330003647
+      },
+      {
+        "row": 128,
+        "words": 16,
+        "edits": 8,
+        "seconds": 5.2949375,
+        "hypothesis": "The club went on the tour, the spot is a spot of visiting training.",
+        "inference_seconds": 0.6816101770000387
+      },
+      {
+        "row": 129,
+        "words": 7,
+        "edits": 7,
+        "seconds": 3.0989375,
+        "hypothesis": "That's like a living mother boss, don't you?",
+        "inference_seconds": 0.6678852959994401
+      },
+      {
+        "row": 130,
+        "words": 6,
+        "edits": 2,
+        "seconds": 3.1709375,
+        "hypothesis": "This is come on with their women.",
+        "inference_seconds": 0.6855256610006109
+      },
+      {
+        "row": 131,
+        "words": 9,
+        "edits": 6,
+        "seconds": 6.5909375,
+        "hypothesis": "Of course, those hits will be gained a lot of popularity.",
+        "inference_seconds": 0.6712915250000151
+      },
+      {
+        "row": 132,
+        "words": 9,
+        "edits": 3,
+        "seconds": 3.3509375,
+        "hypothesis": "I assure you want to leave this page",
+        "inference_seconds": 0.6488818750003702
+      }
+    ]
+  },
+  {
+    "model": "tiny.en",
+    "condition": "crowd",
+    "words": 295,
+    "edits": 234,
+    "wer": 0.7932203389830509,
+    "inference_seconds": 17.010398823003015,
+    "clips": [
+      {
+        "row": 100,
+        "words": 9,
+        "edits": 10,
+        "seconds": 4.7909375,
+        "hypothesis": "I think the David outbreak was cast dead in held high energy.",
+        "inference_seconds": 0.7070594990000245
+      },
+      {
+        "row": 101,
+        "words": 10,
+        "edits": 4,
+        "seconds": 5.2229375,
+        "hypothesis": "She graduated from Ambers Ali University with a loyalty committee.",
+        "inference_seconds": 0.698226767000051
+      },
+      {
+        "row": 102,
+        "words": 6,
+        "edits": 2,
+        "seconds": 3.1709375,
+        "hypothesis": "We all are going to come together.",
+        "inference_seconds": 0.6776052479999635
+      },
+      {
+        "row": 105,
+        "words": 17,
+        "edits": 13,
+        "seconds": 6.6629375,
+        "hypothesis": "The United Kingdom, life care of points of members who carry those types of kind of blockers.",
+        "inference_seconds": 0.7307443549998425
+      },
+      {
+        "row": 106,
+        "words": 14,
+        "edits": 23,
+        "seconds": 8.0309375,
+        "hypothesis": "I'm going to show the scallions, we eat the bamapet, and we take the jam out of food, and we have no one on.",
+        "inference_seconds": 0.8124022439997134
+      },
+      {
+        "row": 107,
+        "words": 22,
+        "edits": 18,
+        "seconds": 9.2189375,
+        "hypothesis": "The leadership of a long way out of the picture is not undeniable and the truth is not impossible.",
+        "inference_seconds": 0.6951420760005931
+      },
+      {
+        "row": 108,
+        "words": 12,
+        "edits": 6,
+        "seconds": 5.1509375,
+        "hypothesis": "This is 30-party degrees with a chance of stone in our view.",
+        "inference_seconds": 0.6534000150004431
+      },
+      {
+        "row": 109,
+        "words": 18,
+        "edits": 8,
+        "seconds": 8.0309375,
+        "hypothesis": "The couple publicly announced that they waited in June and announced that they had been put up in January.",
+        "inference_seconds": 0.6574174269999276
+      },
+      {
+        "row": 110,
+        "words": 15,
+        "edits": 13,
+        "seconds": 7.4549375,
+        "hypothesis": "Western society is how gradually I adopted more casual this good. And in this world, this school and nation is here.",
+        "inference_seconds": 0.69676857200011
+      },
+      {
+        "row": 111,
+        "words": 11,
+        "edits": 11,
+        "seconds": 4.3589375,
+        "hypothesis": "So, may Jerry go for another one of those, you're calling for a connection.",
+        "inference_seconds": 0.707357260000208
+      },
+      {
+        "row": 114,
+        "words": 17,
+        "edits": 29,
+        "seconds": 7.5989375,
+        "hypothesis": "I'm not busy in West Atlanta, but I'm not busy in West Atlanta. I'm not busy in West Atlanta. I'm not busy in West Atlanta. I'm not busy in West Atlanta.",
+        "inference_seconds": 0.7684528560002946
+      },
+      {
+        "row": 117,
+        "words": 10,
+        "edits": 1,
+        "seconds": 4.4669375,
+        "hypothesis": "You need help, just ask what can you do?",
+        "inference_seconds": 0.6662977289997798
+      },
+      {
+        "row": 118,
+        "words": 10,
+        "edits": 0,
+        "seconds": 7.5269375,
+        "hypothesis": "To get started just tell me the number of players.",
+        "inference_seconds": 0.6901141289999941
+      },
+      {
+        "row": 119,
+        "words": 5,
+        "edits": 8,
+        "seconds": 4.6109375,
+        "hypothesis": "My daughter knows who me is. Okay now I know.",
+        "inference_seconds": 0.7318794570001046
+      },
+      {
+        "row": 122,
+        "words": 23,
+        "edits": 20,
+        "seconds": 7.2749375,
+        "hypothesis": "I agree to convince you of this interest in everyone that was today, I will say, we are not having any opportunity.",
+        "inference_seconds": 0.7541397760005566
+      },
+      {
+        "row": 123,
+        "words": 14,
+        "edits": 8,
+        "seconds": 6.5189375,
+        "hypothesis": "You may hear a single tone for very fine music work.",
+        "inference_seconds": 0.6861444440000923
+      },
+      {
+        "row": 124,
+        "words": 13,
+        "edits": 11,
+        "seconds": 5.7269375,
+        "hypothesis": "Nobody is entitled to be the name of the family.",
+        "inference_seconds": 0.5913245490000918
+      },
+      {
+        "row": 125,
+        "words": 12,
+        "edits": 7,
+        "seconds": 5.9069375,
+        "hypothesis": "Taurus are enjoying fresh air in our pressure car, which is all the way around.",
+        "inference_seconds": 0.6965786860000662
+      },
+      {
+        "row": 126,
+        "words": 10,
+        "edits": 7,
+        "seconds": 5.6549375,
+        "hypothesis": "make it serious face and don't make anyone else laugh at you so people will do",
+        "inference_seconds": 0.70977944400056
+      },
+      {
+        "row": 128,
+        "words": 16,
+        "edits": 12,
+        "seconds": 5.2949375,
+        "hypothesis": "You clove went on your toe, and you fight, and you battle, of course, isn't training.",
+        "inference_seconds": 0.7716845300001296
+      },
+      {
+        "row": 129,
+        "words": 7,
+        "edits": 5,
+        "seconds": 3.0989375,
+        "hypothesis": "That's like everything but a boss something.",
+        "inference_seconds": 0.6980238690002807
+      },
+      {
+        "row": 130,
+        "words": 6,
+        "edits": 2,
+        "seconds": 3.1709375,
+        "hypothesis": "This is come on with their women.",
+        "inference_seconds": 0.7498208460001479
+      },
+      {
+        "row": 131,
+        "words": 9,
+        "edits": 10,
+        "seconds": 6.5909375,
+        "hypothesis": "It was so few, when you were looking for a lot of knowledge.",
+        "inference_seconds": 0.7334188029999495
+      },
+      {
+        "row": 132,
+        "words": 9,
+        "edits": 6,
+        "seconds": 3.3509375,
+        "hypothesis": "I just saw you want to meet me.",
+        "inference_seconds": 0.726616242000091
+      }
+    ]
+  },
+  {
+    "model": "base.en",
+    "condition": "clean",
+    "words": 295,
+    "edits": 53,
+    "wer": 0.17966101694915254,
+    "inference_seconds": 28.081324152997695,
+    "clips": [
+      {
+        "row": 100,
+        "words": 9,
+        "edits": 4,
+        "seconds": 4.7909375,
+        "hypothesis": "David Akroyd was casted in Hellhouse, New Fury.",
+        "inference_seconds": 1.2175956210003278
+      },
+      {
+        "row": 101,
+        "words": 10,
+        "edits": 2,
+        "seconds": 5.2229375,
+        "hypothesis": "She graduated from Ambers Ali University with a law degree.",
+        "inference_seconds": 1.1581664479999745
+      },
+      {
+        "row": 102,
+        "words": 6,
+        "edits": 0,
+        "seconds": 3.1709375,
+        "hypothesis": "We all agreed to come together.",
+        "inference_seconds": 1.1462430900000982
+      },
+      {
+        "row": 105,
+        "words": 17,
+        "edits": 1,
+        "seconds": 6.6629375,
+        "hypothesis": "In the United Kingdom, life peers are appointed members of the PRIJ whose titles cannot be inherited.",
+        "inference_seconds": 1.1684623669998473
+      },
+      {
+        "row": 106,
+        "words": 14,
+        "edits": 4,
+        "seconds": 8.0309375,
+        "hypothesis": "candidate financial disclosures raised by Obama's estimated January take to $7 million.",
+        "inference_seconds": 1.1821004150006047
+      },
+      {
+        "row": 107,
+        "words": 22,
+        "edits": 10,
+        "seconds": 9.2189375,
+        "hypothesis": "This takes the shape of a long ground arc, which is part high above, and it too ends apparently beyond your horizon.",
+        "inference_seconds": 1.3970172600002115
+      },
+      {
+        "row": 108,
+        "words": 12,
+        "edits": 3,
+        "seconds": 5.1509375,
+        "hypothesis": "It is 34 degrees with a chance of storms in our",
+        "inference_seconds": 1.197630972999832
+      },
+      {
+        "row": 109,
+        "words": 18,
+        "edits": 0,
+        "seconds": 8.0309375,
+        "hypothesis": "The couple publicly announced that they were dating in June and announced their engagement on Twitter in January.",
+        "inference_seconds": 1.1534215900001072
+      },
+      {
+        "row": 110,
+        "words": 15,
+        "edits": 4,
+        "seconds": 7.4549375,
+        "hypothesis": "Western societies have gradually adopted mock-assured rescues in the workplace, school and leisure.",
+        "inference_seconds": 1.1654187149997597
+      },
+      {
+        "row": 111,
+        "words": 11,
+        "edits": 1,
+        "seconds": 4.3589375,
+        "hypothesis": "Add your phone number so those your calling can recognize you.",
+        "inference_seconds": 1.133289047999824
+      },
+      {
+        "row": 114,
+        "words": 17,
+        "edits": 1,
+        "seconds": 7.5989375,
+        "hypothesis": "From their new base in West Flanders and the Southwest Netherlands, they were reading the English Channel.",
+        "inference_seconds": 1.1676974140000311
+      },
+      {
+        "row": 117,
+        "words": 10,
+        "edits": 0,
+        "seconds": 4.4669375,
+        "hypothesis": "If you need help, just ask what can you do?",
+        "inference_seconds": 0.8163707029998477
+      },
+      {
+        "row": 118,
+        "words": 10,
+        "edits": 0,
+        "seconds": 7.5269375,
+        "hypothesis": "To get started just tell me the number of players",
+        "inference_seconds": 1.1670128869991458
+      },
+      {
+        "row": 119,
+        "words": 5,
+        "edits": 0,
+        "seconds": 4.6109375,
+        "hypothesis": "My daughter loves homemade burgers.",
+        "inference_seconds": 1.1700237069999275
+      },
+      {
+        "row": 122,
+        "words": 23,
+        "edits": 4,
+        "seconds": 7.2749375,
+        "hypothesis": "It was agreed to combine the office into a single one that was to be heard by Rulanon as the Obong.",
+        "inference_seconds": 1.251623961000405
+      },
+      {
+        "row": 123,
+        "words": 14,
+        "edits": 2,
+        "seconds": 6.5189375,
+        "hypothesis": "You may hear a single tone to verify music works through your cast because",
+        "inference_seconds": 1.1736425290000625
+      },
+      {
+        "row": 124,
+        "words": 13,
+        "edits": 3,
+        "seconds": 5.7269375,
+        "hypothesis": "Obai is the title of the Benin Kingdom's Paramount Ruler in a dual state.",
+        "inference_seconds": 1.1654877700002544
+      },
+      {
+        "row": 125,
+        "words": 12,
+        "edits": 1,
+        "seconds": 5.9069375,
+        "hypothesis": "Tourists are enjoying fresh air in our pleasure gardens all year round.",
+        "inference_seconds": 1.179848697000125
+      },
+      {
+        "row": 126,
+        "words": 10,
+        "edits": 0,
+        "seconds": 5.6549375,
+        "hypothesis": "Make a serious face and don't make anyone else laugh.",
+        "inference_seconds": 1.1969175269996413
+      },
+      {
+        "row": 128,
+        "words": 16,
+        "edits": 5,
+        "seconds": 5.2949375,
+        "hypothesis": "The club went on it all the Far East as part of precision training.",
+        "inference_seconds": 1.1629337029999078
+      },
+      {
+        "row": 129,
+        "words": 7,
+        "edits": 0,
+        "seconds": 3.0989375,
+        "hypothesis": "Dance like you're really mad about something.",
+        "inference_seconds": 1.1581801269994685
+      },
+      {
+        "row": 130,
+        "words": 6,
+        "edits": 0,
+        "seconds": 3.1709375,
+        "hypothesis": "This is common with their women.",
+        "inference_seconds": 1.1307801539996944
+      },
+      {
+        "row": 131,
+        "words": 9,
+        "edits": 5,
+        "seconds": 6.5909375,
+        "hypothesis": "Opposives hit will you will you gained a lot of popularity",
+        "inference_seconds": 1.1858907649993853
+      },
+      {
+        "row": 132,
+        "words": 9,
+        "edits": 3,
+        "seconds": 3.3509375,
+        "hypothesis": "I use show you want to leave this page",
+        "inference_seconds": 1.2355686819992115
+      }
+    ]
+  },
+  {
+    "model": "base.en",
+    "condition": "noisy",
+    "words": 295,
+    "edits": 89,
+    "wer": 0.3016949152542373,
+    "inference_seconds": 28.712484644997858,
+    "clips": [
+      {
+        "row": 100,
+        "words": 9,
+        "edits": 5,
+        "seconds": 4.7909375,
+        "hypothesis": "David Akroyd was casted in Hill Hospital here.",
+        "inference_seconds": 1.0958507459999964
+      },
+      {
+        "row": 101,
+        "words": 10,
+        "edits": 2,
+        "seconds": 5.2229375,
+        "hypothesis": "She graduated from Ambers Alley University with a law degree.",
+        "inference_seconds": 1.0929164650005987
+      },
+      {
+        "row": 102,
+        "words": 6,
+        "edits": 0,
+        "seconds": 3.1709375,
+        "hypothesis": "We all agreed to come together.",
+        "inference_seconds": 1.0879509360001975
+      },
+      {
+        "row": 105,
+        "words": 17,
+        "edits": 7,
+        "seconds": 6.6629375,
+        "hypothesis": "In the United Kingdom, life care the appointed members of the carriage whose types was kind of inherited.",
+        "inference_seconds": 1.1707757679996575
+      },
+      {
+        "row": 106,
+        "words": 14,
+        "edits": 7,
+        "seconds": 8.0309375,
+        "hypothesis": "candidate for financial disclosures, Reesberg, Obama's estimated January 18th to take $7 million.",
+        "inference_seconds": 1.2879390110001623
+      },
+      {
+        "row": 107,
+        "words": 22,
+        "edits": 10,
+        "seconds": 9.2189375,
+        "hypothesis": "Please take the shape of the long round up which is cut high above and to end a correctly beyond the horizon.",
+        "inference_seconds": 1.2899306629997227
+      },
+      {
+        "row": 108,
+        "words": 12,
+        "edits": 4,
+        "seconds": 5.1509375,
+        "hypothesis": "It is 34 degrees with a chance of storms in our water.",
+        "inference_seconds": 1.2697656370000914
+      },
+      {
+        "row": 109,
+        "words": 18,
+        "edits": 2,
+        "seconds": 8.0309375,
+        "hypothesis": "The couple publicly announced that they were dating in June and announced the engagements on Twitter in January.",
+        "inference_seconds": 1.2572926639995785
+      },
+      {
+        "row": 110,
+        "words": 15,
+        "edits": 6,
+        "seconds": 7.4549375,
+        "hypothesis": "Western societies have gradually adopted mock-up drug-dressed foods in workplace, school and leisure.",
+        "inference_seconds": 1.348268767999798
+      },
+      {
+        "row": 111,
+        "words": 11,
+        "edits": 2,
+        "seconds": 4.3589375,
+        "hypothesis": "Add your phone number so those you are calling can recognize you.",
+        "inference_seconds": 1.2382147090002036
+      },
+      {
+        "row": 114,
+        "words": 17,
+        "edits": 5,
+        "seconds": 7.5989375,
+        "hypothesis": "From their new base in West London, at the South West Netherlands, they were reading the English Channel.",
+        "inference_seconds": 1.3269496619996062
+      },
+      {
+        "row": 117,
+        "words": 10,
+        "edits": 1,
+        "seconds": 4.4669375,
+        "hypothesis": "If you need help, just ask what kind you do.",
+        "inference_seconds": 1.1967123099993842
+      },
+      {
+        "row": 118,
+        "words": 10,
+        "edits": 4,
+        "seconds": 7.5269375,
+        "hypothesis": "To get started, just tell me if the nowhere please.",
+        "inference_seconds": 1.228635323999697
+      },
+      {
+        "row": 119,
+        "words": 5,
+        "edits": 1,
+        "seconds": 4.6109375,
+        "hypothesis": "My daughter loves me burgers.",
+        "inference_seconds": 1.149633158999677
+      },
+      {
+        "row": 122,
+        "words": 23,
+        "edits": 10,
+        "seconds": 7.2749375,
+        "hypothesis": "It was agreed to combine the office into a single one. I was bailed by Rulanun Albi Opong.",
+        "inference_seconds": 1.2340631719998783
+      },
+      {
+        "row": 123,
+        "words": 14,
+        "edits": 2,
+        "seconds": 6.5189375,
+        "hypothesis": "You may hear a single tone to verify music works through your class becomes.",
+        "inference_seconds": 1.136943581000196
+      },
+      {
+        "row": 124,
+        "words": 13,
+        "edits": 3,
+        "seconds": 5.7269375,
+        "hypothesis": "Obai is the title of the main kingdom's paramount ruler in every state.",
+        "inference_seconds": 1.2235179220006103
+      },
+      {
+        "row": 125,
+        "words": 12,
+        "edits": 1,
+        "seconds": 5.9069375,
+        "hypothesis": "Tourists are enjoying fresh air in our pleasure gardens all year round.",
+        "inference_seconds": 1.1782793370002764
+      },
+      {
+        "row": 126,
+        "words": 10,
+        "edits": 0,
+        "seconds": 5.6549375,
+        "hypothesis": "Make a serious face and don't make anyone else laugh.",
+        "inference_seconds": 1.2270831000005273
+      },
+      {
+        "row": 128,
+        "words": 16,
+        "edits": 7,
+        "seconds": 5.2949375,
+        "hypothesis": "The club went on its own despite ease as part of the season training.",
+        "inference_seconds": 1.163269639999271
+      },
+      {
+        "row": 129,
+        "words": 7,
+        "edits": 5,
+        "seconds": 3.0989375,
+        "hypothesis": "Dance like a wooden motherball stomping.",
+        "inference_seconds": 1.110719147999589
+      },
+      {
+        "row": 130,
+        "words": 6,
+        "edits": 0,
+        "seconds": 3.1709375,
+        "hypothesis": "This is common with their women.",
+        "inference_seconds": 1.0993233929993949
+      },
+      {
+        "row": 131,
+        "words": 9,
+        "edits": 5,
+        "seconds": 6.5909375,
+        "hypothesis": "Opposives hit when you win against a lot of popularity.",
+        "inference_seconds": 1.1336769330000607
+      },
+      {
+        "row": 132,
+        "words": 9,
+        "edits": 0,
+        "seconds": 3.3509375,
+        "hypothesis": "Are you sure you want to leave this page?",
+        "inference_seconds": 1.1647725969996827
+      }
+    ]
+  },
+  {
+    "model": "base.en",
+    "condition": "crowd",
+    "words": 295,
+    "edits": 146,
+    "wer": 0.49491525423728816,
+    "inference_seconds": 25.727483680998375,
+    "clips": [
+      {
+        "row": 100,
+        "words": 9,
+        "edits": 11,
+        "seconds": 4.7909375,
+        "hypothesis": "The vivid effort was cast in in Hill High in the T-shirt.",
+        "inference_seconds": 1.399662547999469
+      },
+      {
+        "row": 101,
+        "words": 10,
+        "edits": 6,
+        "seconds": 5.2229375,
+        "hypothesis": "She graduated from Ambers Ali University with a lot of great degrees.",
+        "inference_seconds": 1.2699755819994607
+      },
+      {
+        "row": 102,
+        "words": 6,
+        "edits": 1,
+        "seconds": 3.1709375,
+        "hypothesis": "We all agree to come together.",
+        "inference_seconds": 1.1576791590005087
+      },
+      {
+        "row": 105,
+        "words": 17,
+        "edits": 10,
+        "seconds": 6.6629375,
+        "hypothesis": "In the United Kingdom, life gave her points of members of the period whose ties was going to Blahorte.",
+        "inference_seconds": 1.3302898400006598
+      },
+      {
+        "row": 106,
+        "words": 14,
+        "edits": 14,
+        "seconds": 8.0309375,
+        "hypothesis": "Accommodate financial disclosures read by Obama at the minute a January P that never knowing what are.",
+        "inference_seconds": 1.2575689459999921
+      },
+      {
+        "row": 107,
+        "words": 22,
+        "edits": 13,
+        "seconds": 9.2189375,
+        "hypothesis": "This is the shape of a long white aqua, petit, and a pineapple, and two ends of the aqua.",
+        "inference_seconds": 1.2622392499997659
+      },
+      {
+        "row": 108,
+        "words": 12,
+        "edits": 5,
+        "seconds": 5.1509375,
+        "hypothesis": "This is 34 degrees with a chance of storms in our home.",
+        "inference_seconds": 1.149081331999696
+      },
+      {
+        "row": 109,
+        "words": 18,
+        "edits": 3,
+        "seconds": 8.0309375,
+        "hypothesis": "The couple publicly announced that they were doing it in June and announced their interview on Twitter in January.",
+        "inference_seconds": 1.1430599570003324
+      },
+      {
+        "row": 110,
+        "words": 15,
+        "edits": 7,
+        "seconds": 7.4549375,
+        "hypothesis": "Western societies have gradually adopted mockers all dress goods and workplace schools and nations.",
+        "inference_seconds": 1.1139917829996193
+      },
+      {
+        "row": 111,
+        "words": 11,
+        "edits": 8,
+        "seconds": 4.3589375,
+        "hypothesis": "I have your phone number, so go with your calling card.",
+        "inference_seconds": 1.1657426609999675
+      },
+      {
+        "row": 114,
+        "words": 17,
+        "edits": 10,
+        "seconds": 7.5989375,
+        "hypothesis": "from the Anibis in West London, in South West Ndana, we were reading the English channel.",
+        "inference_seconds": 1.2795574920000945
+      },
+      {
+        "row": 117,
+        "words": 10,
+        "edits": 1,
+        "seconds": 4.4669375,
+        "hypothesis": "You need help just ask what can you do.",
+        "inference_seconds": 1.1577696219992504
+      },
+      {
+        "row": 118,
+        "words": 10,
+        "edits": 0,
+        "seconds": 7.5269375,
+        "hypothesis": "To get started, just tell me the number of players.",
+        "inference_seconds": 1.2864518720007254
+      },
+      {
+        "row": 119,
+        "words": 5,
+        "edits": 3,
+        "seconds": 4.6109375,
+        "hypothesis": "My daughter loves home-me-surgers.",
+        "inference_seconds": 1.2394289409994599
+      },
+      {
+        "row": 122,
+        "words": 23,
+        "edits": 16,
+        "seconds": 7.2749375,
+        "hypothesis": "I agree to combine the office in 2001. I was expelled by a real and unoccupied orphan.",
+        "inference_seconds": 0.6926301749999766
+      },
+      {
+        "row": 123,
+        "words": 14,
+        "edits": 8,
+        "seconds": 6.5189375,
+        "hypothesis": "You may hear a single tone for very fine music work.",
+        "inference_seconds": 0.6245555340001374
+      },
+      {
+        "row": 124,
+        "words": 13,
+        "edits": 9,
+        "seconds": 5.7269375,
+        "hypothesis": "Oh, bye, the title of the game is Pabarzula in the open city.",
+        "inference_seconds": 0.6550488399998358
+      },
+      {
+        "row": 125,
+        "words": 12,
+        "edits": 2,
+        "seconds": 5.9069375,
+        "hypothesis": "Tourists are enjoying fresh air in our facial gardens all year round.",
+        "inference_seconds": 0.6492667809998238
+      },
+      {
+        "row": 126,
+        "words": 10,
+        "edits": 0,
+        "seconds": 5.6549375,
+        "hypothesis": "make a serious face and don't make anyone else laugh",
+        "inference_seconds": 0.6338038459998643
+      },
+      {
+        "row": 128,
+        "words": 16,
+        "edits": 5,
+        "seconds": 5.2949375,
+        "hypothesis": "The club went on the tour of the five years as part of Christian training.",
+        "inference_seconds": 0.7635684890001357
+      },
+      {
+        "row": 129,
+        "words": 7,
+        "edits": 2,
+        "seconds": 3.0989375,
+        "hypothesis": "That's like a really mad about something.",
+        "inference_seconds": 1.168334402000255
+      },
+      {
+        "row": 130,
+        "words": 6,
+        "edits": 0,
+        "seconds": 3.1709375,
+        "hypothesis": "This is common with their women.",
+        "inference_seconds": 1.0937598210002761
+      },
+      {
+        "row": 131,
+        "words": 9,
+        "edits": 5,
+        "seconds": 6.5909375,
+        "hypothesis": "Oku sir, he will gain a lot of popularity.",
+        "inference_seconds": 1.1227378259991383
+      },
+      {
+        "row": 132,
+        "words": 9,
+        "edits": 7,
+        "seconds": 3.3509375,
+        "hypothesis": "I think I saw you want to meet me.",
+        "inference_seconds": 1.1112789819999307
+      }
+    ]
+  }
+]

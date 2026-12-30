@@ -1,0 +1,242 @@
+[
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 0,
+    "text": "Ash's and Embas is the story of a mighty and disillusioned black veteran of the White Nambu.",
+    "ms": 11435
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 1,
+    "text": "The NINJA is the third longest river in Africa, exceeded only by the NIR and the Congo river.",
+    "ms": 5795
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 2,
+    "text": "We are sitting in the countryside with a time to explore the gate of the street on Mars.",
+    "ms": 5371
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 3,
+    "text": "So, I spent a book business model and it took a couple of months and I viewed as a really crazy one.",
+    "ms": 5442
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 4,
+    "text": "Cross River State with Akwai bomb state was formerly one of the original 12 states of Nigeria known as the South Eastern State.",
+    "ms": 5531
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 5,
+    "text": "The military declared a speech of emergency fraud by eso state and pulled the docks to town softly and van de tins.",
+    "ms": 5366
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 6,
+    "text": "Only Bangladesh, South Korea, and say, \"Oh, I have a good, large upper conditioner. I have a good conditioner.\"",
+    "ms": 5742
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 7,
+    "text": "And JARAS also includes the ability to resist with stand, recover from and have a need to trauma wounds of fatigue.",
+    "ms": 5813
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 8,
+    "text": "Surface designs for body pain seems very easily converted to embroidery designed for table linens in the people's hands of our chicken.",
+    "ms": 5559
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "noisy",
+    "i": 9,
+    "text": "Although the actual origins of the epic people are unknown, oral traditions provide accounts of their migration from evil and evil territory.",
+    "ms": 5512
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 0,
+    "text": "Ashes and embers with the story of a moody and disillusioned black veterans of the entire community.",
+    "ms": 5336
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 1,
+    "text": "The Nana is the third longest river in America and she died only by evening. Nail and the kungo river.",
+    "ms": 5519
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 2,
+    "text": "And we are sitting in the caste-size room but we are going to be trying to explore Gil, Peter and Mars.",
+    "ms": 6269
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 3,
+    "text": "sustainable business models and the trip to bottom line of view that is morally pre-sued.",
+    "ms": 6722
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 4,
+    "text": "The cross reverse state with acquired end states was primarily one of the original first states of Nigeria, known as the Southeast-1D.",
+    "ms": 7233
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 5,
+    "text": "The military declared the speech of emergency trial that I asked him to call the government to downcoach you and ban the equal.",
+    "ms": 6865
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 6,
+    "text": "(speaking in foreign language)",
+    "ms": 6644
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 7,
+    "text": "And just also nothing but into a lot of distance to cover from and having me to trauma wounds or something.",
+    "ms": 5803
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 8,
+    "text": "Such designs for body pain since were easily converted to embroidery designs for table linings in the open form of arachian.",
+    "ms": 6042
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "crowd",
+    "i": 9,
+    "text": "Although the actual origins of the ethnic people are unknown, oral traditions provide accounts of their migration from Igbo and Ibiu territory.",
+    "ms": 7251
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 0,
+    "text": "Ashes and embers is the story of a moody and disillusioned black veteran of the White Nam War.",
+    "ms": 7184
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 1,
+    "text": "Denyja is the third longest river in Africa, exceeded only by the Nile and the Congo River.",
+    "ms": 9626
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 2,
+    "text": "Curiosity is a cos-size river designed to explore Gyo Krito on Mars.",
+    "ms": 5743
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 3,
+    "text": "So, stay low business models and the triple bottom line are viewed as Moralee please, Woody.",
+    "ms": 5709
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 4,
+    "text": "Cross River State with Akwibom State was formerly one of the original 12 states of Nigeria known as the South Eastern State.",
+    "ms": 6353
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 5,
+    "text": "The military declared a state of emergency throughout Biasa State and posed the docs to downcoffee and band meetings.",
+    "ms": 6807
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 6,
+    "text": "Only Bangladesh, South Korea and Taiwan have but a larger population and higher population density.",
+    "ms": 10073
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 7,
+    "text": "And JARAS also includes the ability to resist, withstand, recover from, and have immunity to trauma, wounds or fatigue.",
+    "ms": 6858
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 8,
+    "text": "Surface designs for body paintings were easily converted to embroidery designs for table linens in the input town of Arachuku.",
+    "ms": 6965
+  },
+  {
+    "model": "base",
+    "clean": false,
+    "kind": "clean",
+    "i": 9,
+    "text": "Although the actual origins of the epic people are unknown, oral traditions provide accounts of their migration from Ibo and Ibibio territory.",
+    "ms": 8394
+  }
+]

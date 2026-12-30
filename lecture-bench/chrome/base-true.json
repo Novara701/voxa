@@ -1,0 +1,242 @@
+[
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 0,
+    "text": "Ashes and embers was the story of a mighty and disillusioned black veteran of the right number.",
+    "ms": 10592
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 1,
+    "text": "The NINJA is the third longest river in Africa, and she died only by the end of the Congo River.",
+    "ms": 5627
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 2,
+    "text": "The real city of the countryside is about to explore Gail Crittle on Mars.",
+    "ms": 5221
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 3,
+    "text": "So, I spent a book business model on the trip book, what's online I've viewed as a morality quiz word.",
+    "ms": 5486
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 4,
+    "text": "Coss River State with a kybomb state was formerly one of the original 12 states of Nigeria known as the South Eastern State.",
+    "ms": 5622
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 5,
+    "text": "The military declared a speech of emergency fraud by F.S.P. and pulled the ducks to the towns of Yook and Bandit.",
+    "ms": 5693
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 6,
+    "text": "Only Bangladesh is a good one. I have a good situation, I have a good situation.",
+    "ms": 5340
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 7,
+    "text": "And Jarras also includes the ability to resist, withstand, recover from, and have a need to trauma wounds of a cure.",
+    "ms": 5750
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 8,
+    "text": "Surface designs for body paintings were easily converted to embroidery designs for table lengths in the input zone of our chipboard.",
+    "ms": 5448
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "noisy",
+    "i": 9,
+    "text": "Although the actual origins of the epic people are unknown, oral traditions provide accounts of their migration from evil and evil territory.",
+    "ms": 5398
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 0,
+    "text": "Crushes and embers with a story of a moody and disillusioned black veterans of his maintainability.",
+    "ms": 5403
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 1,
+    "text": "The Nana is the third longest mover in Abhayana, exceeded only by the Nile and the Congo river.",
+    "ms": 5648
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 2,
+    "text": "The reality of the caste rights movement is not to explore Gil, Prithin and Man.",
+    "ms": 5651
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 3,
+    "text": "So, stay in your business models and if you click the bottom line of view, that's more really please watch.",
+    "ms": 6668
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 4,
+    "text": "- (speaking in foreign language)",
+    "ms": 5085
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 5,
+    "text": "The military declared the speech of emergency trial by S.O.C. He pulled the duck from the downcoats and banned me from the",
+    "ms": 7912
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 6,
+    "text": "(speaking in foreign language)",
+    "ms": 5713
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 7,
+    "text": "And just also nothing but a little bit more to understand where we come from. I'm having a little trauma wound up.",
+    "ms": 6644
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 8,
+    "text": "Such designs for body paint were easily converted and brogy designs for table linings in the people's hands.",
+    "ms": 6222
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "crowd",
+    "i": 9,
+    "text": "Although the actual origins of the epic people are unknown, oral traditions provide accounts of their migration from Igbo and Ebeibio territory.",
+    "ms": 6475
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 0,
+    "text": "Ashes and embers is the story of a moody and disillusioned black veteran of the White Nam War.",
+    "ms": 6289
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 1,
+    "text": "Denyja is the third longest river in Africa, exceeded only by the Nile and the Congo River.",
+    "ms": 6130
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 2,
+    "text": "Curiosity is a cos-size river designed to explore Gile Crater on Mars.",
+    "ms": 5772
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 3,
+    "text": "So, stay in the book business models and the triple bottom line I viewed as Moralee please, Woody.",
+    "ms": 7757
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 4,
+    "text": "Cross River State with Akwibom State was formerly one of the original 12 states of Nigeria known as the South Eastern State.",
+    "ms": 7045
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 5,
+    "text": "The military declared a state of emergency throughout Biasa State and posed the docs to downcoffee and band meetings.",
+    "ms": 6290
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 6,
+    "text": "Only Bangladesh, South Korea and Taiwan have but a larger population and higher population density.",
+    "ms": 6829
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 7,
+    "text": "And JARAS also includes the ability to resist, withstand, recover from, and have immunity to trauma, wounds, or fatigue.",
+    "ms": 9361
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 8,
+    "text": "Surface designs for body paintings were easily converted to embroidery designs for table linens in the input-town of arotycucul.",
+    "ms": 8950
+  },
+  {
+    "model": "base",
+    "clean": true,
+    "kind": "clean",
+    "i": 9,
+    "text": "Although the actual origins of the epic people are unknown, oral traditions provide accounts of their migration from Ibo and Ibibio territory.",
+    "ms": 5494
+  }
+]

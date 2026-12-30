@@ -1,0 +1,358 @@
+{
+  "tiny.en": {
+    "source": {
+      "bytes": 203841,
+      "seconds": 67.0854375,
+      "edits": 39,
+      "words": 117,
+      "wall_seconds": 3.2116834870003004,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "Nangjadha Dota is sometimes called the oil reverse because it was once in major producer of pamoy.",
+          "edit_distance": 6,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invices are always issued with terms of payment.",
+          "edit_distance": 1,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in oil.",
+          "edit_distance": 3,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "Our Materapy has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 2,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "There's a bird. There's a bird with a bunch of flowers. The bird has a lot of leaves. All over it. No, no, no, no. The plants are used. Especially in the right. The bird is white from the neck down, but the upper part of the bird is brown. Especially in the right.",
+          "edit_distance": 27,
+          "reference_words": 65
+        }
+      ]
+    },
+    "24": {
+      "bytes": 214240,
+      "seconds": 67.0854375,
+      "edits": 29,
+      "words": 117,
+      "wall_seconds": 3.184557288999713,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "Nangjad Delta is sometimes called the oil reverse because it was once in major producer of palm oil.",
+          "edit_distance": 3,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invices are always issued with terms of payment.",
+          "edit_distance": 1,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in oil",
+          "edit_distance": 3,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "Our Materapy has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 2,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "There's a bird. He's hanging on his branch with a lot of flowers. The branch has a lot of leaves. He's not flowers. Leaves. All over it. No, no, no, no. The appliance is facing the right. The bird is white from the neck down, but the upper part of the bird is brown. It's facing the right.",
+          "edit_distance": 20,
+          "reference_words": 65
+        }
+      ]
+    },
+    "40": {
+      "bytes": 337433,
+      "seconds": 67.0854375,
+      "edits": 29,
+      "words": 117,
+      "wall_seconds": 2.7802367849999428,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "Nangjad Delta is sometimes called the oil reverse because it was once in major producer of pamoy.",
+          "edit_distance": 5,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invices are always issued with terms of payment.",
+          "edit_distance": 1,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in Uyo.",
+          "edit_distance": 2,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "Aromat therapy has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 2,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "There's a bird. He's hanging on his branch with a lot of flowers. The branch has a lot of leaves, not flowers. Leaves. All over it. No, no, no, no. The appliance leaves. It's facing the right. The bird is white from the neck down, but the upper part of the bird is brown. It's facing the right.",
+          "edit_distance": 19,
+          "reference_words": 65
+        }
+      ]
+    },
+    "56": {
+      "bytes": 465374,
+      "seconds": 67.0854375,
+      "edits": 33,
+      "words": 117,
+      "wall_seconds": 2.7024198649996833,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "Nangjad Dota is sometimes called the oil reverse because it was once in major producer of pamoy.",
+          "edit_distance": 6,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invices are always issued with terms of payment.",
+          "edit_distance": 1,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in Uyoh.",
+          "edit_distance": 3,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "Our Matarapi has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 2,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "There's a bird. He's hanging on his branch with a lot of flowers. The branch has a lot of leaves. Not flowers. Leaves. All over it. No, no, no, no. The appliance is facing the right. The bird is white from the neck down by the upper part of the bird is brown. It's facing the right.",
+          "edit_distance": 21,
+          "reference_words": 65
+        }
+      ]
+    }
+  },
+  "base.en": {
+    "source": {
+      "bytes": 203841,
+      "seconds": 67.0854375,
+      "edits": 30,
+      "words": 117,
+      "wall_seconds": 4.262172253000244,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "Nangja Delta is sometimes called the oil reverse because it was once a major producer of palm oil.",
+          "edit_distance": 2,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invoices are always issued with terms of payment.",
+          "edit_distance": 0,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in oil.",
+          "edit_distance": 3,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "ARAMA therapy has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 2,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "There's a bird, he's hanging on a branch with lots of flowers. Like the branch has a lot of leaves, not flowers, leaves all over it. No, no, no, no. Yeah, plenty of leaves. He's facing the right, the bird is white from the neck down by the upper part of the body's brown. He's facing the right. Okay.",
+          "edit_distance": 23,
+          "reference_words": 65
+        }
+      ]
+    },
+    "24": {
+      "bytes": 214240,
+      "seconds": 67.0854375,
+      "edits": 29,
+      "words": 117,
+      "wall_seconds": 4.340345241999785,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "NINJA Delta is sometimes called the oil reverse because it was once a major producer of palm oil.",
+          "edit_distance": 2,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invoices are always issued with terms of payment.",
+          "edit_distance": 0,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in oil.",
+          "edit_distance": 3,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "Our Mataropy has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 2,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "There's a bird, he's hanging on a branch with lots of flowers. Like the branch has a lot of leaves, not flowers, leaves all over it. No, no, no, no, no. Yeah, plenty of leaves. He's facing the right. The bird is white from the neck down by the upper part of the body's brown. He's facing the right. Okay.",
+          "edit_distance": 22,
+          "reference_words": 65
+        }
+      ]
+    },
+    "40": {
+      "bytes": 337433,
+      "seconds": 67.0854375,
+      "edits": 30,
+      "words": 117,
+      "wall_seconds": 4.526728769999863,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "NINJA Delta is sometimes called the oil reverse because it was once a major producer of palm oil.",
+          "edit_distance": 2,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invoices are always issued with terms of payment.",
+          "edit_distance": 0,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in oil.",
+          "edit_distance": 3,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "Our matter happy has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 3,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "I don't know. Okay. There's a bird. He's hanging on a branch with a lot of flowers. Like the branch has a lot of leaves, not flowers, leaves all over it. No, no, no, no, no. Yeah, plenty of leaves. He's facing the right. The bird is white from the neck down by the upper part of the body's brown. He's facing the right. Okay.",
+          "edit_distance": 22,
+          "reference_words": 65
+        }
+      ]
+    },
+    "56": {
+      "bytes": 465374,
+      "seconds": 67.0854375,
+      "edits": 33,
+      "words": 117,
+      "wall_seconds": 4.301284739000039,
+      "clips": [
+        {
+          "path": "clips/audio_sample_1003.mp3",
+          "seconds": 7.509375,
+          "hypothesis": "Nangja Delta is sometimes called the oil reverse because it was once a major producer of pomoy.",
+          "edit_distance": 4,
+          "reference_words": 18
+        },
+        {
+          "path": "clips/audio_sample_1011.mp3",
+          "seconds": 5.8026875,
+          "hypothesis": "Invoices are always issued with terms of payment.",
+          "edit_distance": 0,
+          "reference_words": 8
+        },
+        {
+          "path": "clips/audio_sample_1013.mp3",
+          "seconds": 6.0586875,
+          "hypothesis": "It is 35 degrees with drizzle in oil.",
+          "edit_distance": 3,
+          "reference_words": 9
+        },
+        {
+          "path": "clips/audio_sample_1017.mp3",
+          "seconds": 12.7146875,
+          "hypothesis": "Our matter happy has shown some tentative benefits for anxiety reduction in people with cancer when done with massages.",
+          "edit_distance": 3,
+          "reference_words": 17
+        },
+        {
+          "path": "clips/audio_sample_1025.mp3",
+          "seconds": 35.0,
+          "hypothesis": "There's a bird, he's hanging on a branch with lots of flowers. Like the branch has a lot of leaves, not flowers, leaves all over it. No, no, no, no. Yeah, plenty of leaves. He's facing the right, the bird is white from the neck down by the upper part of the body's brown. He's facing the right. Okay.",
+          "edit_distance": 23,
+          "reference_words": 65
+        }
+      ]
+    }
+  }
+}

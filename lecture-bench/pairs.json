@@ -1,0 +1,114 @@
+[
+  {
+    "first": [
+      "tiny.en",
+      "clean"
+    ],
+    "second": [
+      "base.en",
+      "clean"
+    ],
+    "change_pp": 6.440677966101695,
+    "lower_pp": 1.5150370777258995,
+    "upper_pp": 12.162162162162161,
+    "second_better": 12,
+    "same": 9,
+    "first_better": 3
+  },
+  {
+    "first": [
+      "tiny.en",
+      "noisy"
+    ],
+    "second": [
+      "base.en",
+      "noisy"
+    ],
+    "change_pp": 13.220338983050848,
+    "lower_pp": 7.903780068728523,
+    "upper_pp": 18.730182707524097,
+    "second_better": 19,
+    "same": 3,
+    "first_better": 2
+  },
+  {
+    "first": [
+      "tiny.en",
+      "crowd"
+    ],
+    "second": [
+      "base.en",
+      "crowd"
+    ],
+    "change_pp": 29.83050847457627,
+    "lower_pp": 18.027210884353742,
+    "upper_pp": 43.68967997123337,
+    "second_better": 18,
+    "same": 3,
+    "first_better": 3
+  },
+  {
+    "first": [
+      "tiny.en",
+      "noisy"
+    ],
+    "second": [
+      "tiny.en",
+      "clean"
+    ],
+    "change_pp": 18.983050847457626,
+    "lower_pp": 11.827866172624237,
+    "upper_pp": 26.171940541107382,
+    "second_better": 17,
+    "same": 4,
+    "first_better": 3
+  },
+  {
+    "first": [
+      "tiny.en",
+      "crowd"
+    ],
+    "second": [
+      "tiny.en",
+      "clean"
+    ],
+    "change_pp": 54.91525423728814,
+    "lower_pp": 39.7255237711523,
+    "upper_pp": 72.12570522432335,
+    "second_better": 22,
+    "same": 1,
+    "first_better": 1
+  },
+  {
+    "first": [
+      "base.en",
+      "noisy"
+    ],
+    "second": [
+      "base.en",
+      "clean"
+    ],
+    "change_pp": 12.203389830508474,
+    "lower_pp": 5.769230769230769,
+    "upper_pp": 18.62358101135191,
+    "second_better": 14,
+    "same": 9,
+    "first_better": 1
+  },
+  {
+    "first": [
+      "base.en",
+      "crowd"
+    ],
+    "second": [
+      "base.en",
+      "clean"
+    ],
+    "change_pp": 31.52542372881356,
+    "lower_pp": 21.771217712177123,
+    "upper_pp": 41.333653846153844,
+    "second_better": 19,
+    "same": 5,
+    "first_better": 0
+  }
+]
