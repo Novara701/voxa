@@ -9,22 +9,27 @@
 </p>
 
 <p align="center">
-  <a href="https://voxa-lectures.vercel.app"><strong>Open Voxa</strong></a>
+  <a href="https://voxavoice.vercel.app"><strong>Open Voxa</strong></a>
   &nbsp; · &nbsp;
   <a href="docs/recording.md">Recording guide</a>
   &nbsp; · &nbsp;
   <a href="lecture-bench/LECTURER.md">Accuracy tests</a>
 </p>
 
-![Voxa ready to record offline, with lecture mode enabled and three sample recordings in the library](docs/recorder.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/recorder-dark.png">
+  <img src="docs/recorder.png" alt="Voxa with lecture mode enabled and three sample recordings in the library">
+</picture>
 
 Voxa is an offline voice recorder built for university lectures. You can follow the transcript as the lecturer speaks or save the audio and transcribe it later. If Voxa gets a name or a formula wrong, play back the original, edit the text and export your notes as TXT, DOCX or PDF.
 
 Speech recognition runs on your device. There’s no account to create, no API key and no charge per minute.
 
+Use the menu beside **Voxa** to collapse the sidebar or open it again. Switch on **Dark mode** near the bottom. **Saved audio** breaks down your own recordings and the included samples separately from the browser’s total storage estimate.
+
 ## Before your first class
 
-1. **Set up on Wi-Fi.** Open [Voxa](https://voxa-lectures.vercel.app) in Chrome. Under **Offline setup**, choose **Whisper Base** and **Save for offline use**.
+1. **Set up on Wi-Fi.** Open [Voxa](https://voxavoice.vercel.app) in Chrome. Under **Offline setup**, choose **Whisper Base** and **Save for offline use**.
 2. **Test it in airplane mode.** Wait for **Ready offline**, close the tab and open Voxa again. Try transcribing the *Invoice payment terms* sample before you record anything important.
 3. **Get permission to record.** Put the microphone close to the lecturer. Add unfamiliar names and course terms in **Recording settings**. Keep the screen awake while recording.
 
@@ -44,6 +49,18 @@ With the lecturer’s permission, take a five-second sample of their voice while
 
 In our [Nigerian English test](lecture-bench/LECTURER.md), we mixed ten short recordings with three other voices. Switching from Base to Small reduced the word error rate from **57.6% to 39.5%**. Adding Lecturer focus brought Small to **35.6%**, but made Base slightly worse. These are simulated conditions. We still need recordings from real lecture halls.
 
+## Languages and tools
+
+| Language | Role |
+| --- | --- |
+| TypeScript | React interface, audio capture, speech recognition and lecturer filtering |
+| JavaScript | Audio worklet, offline cache, test scripts and optional Node.js server |
+| CSS | Responsive layout, light and dark themes |
+| HTML | App shell, privacy policy, terms and license pages |
+| Python | Speech benchmarks and optional background transcription |
+| Go | Desktop launcher for Linux, Windows and macOS |
+| SQL | PostgreSQL schema for the optional backup server |
+
 ## Run locally
 
 Use Node.js 22.12 or later and npm.
@@ -61,3 +78,9 @@ Open the localhost URL printed by Vite. Use `npm run dev` while editing the app 
 The browser app uses React, TypeScript and Vite. Whisper runs in a web worker through Transformers.js. A service worker caches the app, and IndexedDB holds recordings and transcripts. The [desktop build](docs/development.md#desktop-build) bundles the speech models for computers without internet access.
 
 [Development notes](docs/development.md) · [Browser tests](tests/README.md) · [Self-hosted backups](docs/backups.md) · [Third-party notices](public/notices.txt)
+
+## Privacy and usage
+
+[Privacy policy](https://voxavoice.vercel.app/privacy.html) · [Terms of use](https://voxavoice.vercel.app/terms.html) · [License](LICENSE)
+
+© 2026 Novara701. All rights reserved. The source is public for inspection. Third-party components retain their respective licenses.

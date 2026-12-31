@@ -18,3 +18,7 @@ Still to test with permission from participants are real mobile devices, sustain
 ## Lecturer focus
 
 In a scratch folder with Playwright Core, copy lecturer.mjs and integrity.mjs from this directory. Provide a 48 kHz mono mic.wav with clear speech and the local packs named base.voxa, small.voxa and lecturer.voxa. Start the built app on 127.0.0.1 port 4173. Run `node lecturer.mjs` for the simulated microphone and comparison flow, `node lecturer.mjs small` for Small import and saved transcription, and `node integrity.mjs` for damaged or missing model files. With the desktop launcher on port 43873, run `node lecturer.mjs desktop` to exercise the bundled weights. Each lecturer test uses a fresh Chrome profile, restarts with networking disabled, checks filtered WAV export and rejects external requests. Keep the test profiles and media outside the project. See the [separate accuracy comparison](../lecture-bench/LECTURER.md).
+
+## Navigation and storage
+
+Copy `navigation.mjs` to a scratch folder with Playwright Core and run `node navigation.mjs` against the production preview on port 4173. An optional URL argument selects another deployment. Set `VOXA_SCREENSHOTS=1` to capture the layouts. The test uses a clean profile, checks the sample byte count, switches themes, collapses the sidebar, reloads offline, opens each policy page and exercises the mobile drawer.

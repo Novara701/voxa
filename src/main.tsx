@@ -1,3 +1,4 @@
+import { Navigation, LegalLinks, StorageDetails, type Page } from './Navigation'
 import { LecturerPanel } from './LecturerPanel'
 import { forgetLecturer, separate } from './lecturer'
 import { waveBlob } from './enhance'
@@ -15,11 +16,9 @@ import { Backup } from './Backup'
 import { useState, useRef, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  Mic,
   AudioLines,
+  Mic,
   FileText,
-  Settings,
-  HardDrive,
   Upload,
   ChevronDown,
   ChevronRight,
@@ -37,11 +36,9 @@ import {
   Clock3,
   SlidersHorizontal,
   LoaderCircle,
-  Menu,
   Headphones,
   FolderOpen,
   LockKeyhole,
-  CircleHelp,
   FileAudio,
   TriangleAlert,
 } from 'lucide-react'
@@ -76,13 +73,6 @@ import { exportText } from './export'
 import { Wave, Mini } from './Wave'
 import { seed } from './samples'
 const modes = ['Live transcription', 'Record only', 'Transcribe later'] as const
-const navigation = [
-  'Recorder',
-  'My recordings',
-  'My transcripts',
-  'Settings',
-] as const
-type Page = (typeof navigation)[number]
 type Session = Awaited<ReturnType<typeof capture>> & {
   entry: Entry
   started: number
@@ -103,14 +93,16 @@ function App() {
     [modal, setModal] = useState(''),
     [menu, setMenu] = useState(''),
     [query, search] = useState(''),
-    [drawer, openDrawer] = useState(false)
+    [drawer, openDrawer] = useState(false),
+    [collapsed, collapse] = useState(
+      () => localStorage.getItem('voxa.sidebar') === 'closed',
+    )
   const [mode, setMode] = useState<Mode>(() => localStorage.mode || modes[0]),
     [prefs, setPrefs] = useState<Prefs>(() => ({
       ...defaults,
       ...JSON.parse(localStorage.prefs || '{}'),
     }))
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]),
-    [quota, setQuota] = useState(0),
     [toast, message] = useState(''),
     [error, setError] = useState(''),
     [loading, setLoading] = useState(false)
@@ -192,8 +184,6 @@ function App() {
   }
   async function refresh() {
     setItems(await all())
-    const storage = await navigator.storage?.estimate?.()
-    setQuota(storage?.quota || 0)
   }
   async function mics() {
     const list = await navigator.mediaDevices?.enumerateDevices?.()
@@ -1632,82 +1622,18 @@ function App() {
   }
   const detailBefore = useRef(false)
   return (
-    <div className="shell">
-      {drawer && (
-        <div className="backdrop mobile" onClick={() => openDrawer(false)} />
-      )}
-      <aside className={drawer ? 'open' : ''}>
-        <button className="brand" onClick={() => go('Recorder')}>
-          <img src="/icon.svg" alt="" />
-          Voxa
-        </button>
-        <nav>
-          {navigation.map((n, i) => {
-            const Icon = [Mic, AudioLines, FileText, Settings][i]
-            return (
-              <button
-                key={n}
-                className={page === n ? 'active' : ''}
-                onClick={() => go(n)}
-              >
-                <Icon size={20} />
-                {n}
-              </button>
-            )
-          })}
-        </nav>
-        <div className="bottom">
-          <button className="storage" onClick={() => setModal('storage')}>
-            <span>
-              <HardDrive size={18} />
-              Device storage
-            </span>
-            <div className="track">
-              <div
-                style={{
-                  width: quota
-                    ? Math.min(100, (100 * used) / quota) + '%'
-                    : '0',
-                }}
-              />
-            </div>
-            <small>
-              {size(used)} {quota ? 'of ' + size(quota) : ''} used
-            </small>
-          </button>
-          <button
-            className="help"
-            onClick={() => {
-              setModal('help')
-              openDrawer(false)
-            }}
-          >
-            <CircleHelp size={19} />
-            Help & tips
-          </button>
-        </div>
-      </aside>
-      <div className="mobile topbar">
-        <button
-          className="icon"
-          aria-label="Open navigation"
-          onClick={() => openDrawer(true)}
-        >
-          <Menu />
-        </button>
-        <button className="brand" onClick={() => go('Recorder')}>
-          <img src="/icon.svg" alt="" />
-          Voxa
-        </button>
-        <button
-          className="icon"
-          aria-label="Help"
-          onClick={() => setModal('help')}
-        >
-          <CircleHelp />
-        </button>
-      </div>
-      <main>
+    <div className={collapsed ? 'shell collapsed' : 'shell'}>
+      <Navigation
+        page={page}
+        go={go}
+        show={setModal}
+        used={used}
+        drawer={drawer}
+        openDrawer={openDrawer}
+        collapsed={collapsed}
+        collapse={collapse}
+      />
+      <main inert={drawer}>
         <div className="wrap">
           <header>
             {item ? (
@@ -1795,6 +1721,7 @@ function App() {
                 <button className="link" onClick={() => setModal('storage')}>
                   Manage storage
                 </button>
+                <LegalLinks />
               </div>
               <Backup items={items} refresh={refresh} />
             </>
@@ -1840,7 +1767,7 @@ function App() {
                     speaker: 'Focus on a speaker',
                     matches: 'Matching passages',
                     audio: 'Recording settings',
-                    storage: 'Device storage',
+                    storage: 'Storage in this browser',
                     edit: 'Edit transcript',
                     original: 'Original transcript',
                     replace: 'Transcribe again?',
@@ -1918,22 +1845,10 @@ function App() {
             )}
             {modal === 'audio' && settings}
             {modal === 'storage' && (
-              <>
-                <p>
-                  {items.length} recordings use {size(used)} in this browser.{' '}
-                  {quota > 0 &&
-                    'The estimated site storage limit is ' +
-                      size(quota) +
-                      ', shared with cached models and other site data.'}
-                </p>
-                <p>
-                  Browser storage can be cleared or evicted. Download important
-                  files to keep a separate copy.
-                </p>
-                <button className="primary" onClick={() => go('My recordings')}>
-                  Manage recordings
-                </button>
-              </>
+              <StorageDetails
+                items={items}
+                manage={() => go('My recordings')}
+              />
             )}
             {modal === 'help' && (
               <div className="guide">
