@@ -48,7 +48,7 @@ If several people need the same model, download it once. Use **Save model file**
 
 With the lecturer’s permission, take a five-second sample of their voice while the room is quiet. **Lecturer focus** uses that sample to reduce competing voices. The optional filter is about 21 MB. It can miss words, so Voxa keeps the original audio and lets you compare transcripts.
 
-On ten Nigerian English clips mixed with three competing voices, switching from Small to Turbo with Lecturer focus reduced word error rate from **35.6% to 15.3%** in a local CPU test. The same speakers were easier to understand when their voices were louder than the conversations around them. [See the measurements](lecture-bench/TURBO.md), including two public lectures and the limits of simulated classroom noise.
+On ten Nigerian English clips mixed with three competing voices, switching from Small to Turbo with Lecturer focus reduced word error rate from **35.6% to 17.5%** in offline Chrome. A separate four-thread CPU run reached 15.3%. The same speakers were easier to understand when their voices were louder than the conversations around them. [See the measurements](lecture-bench/TURBO.md), including two public lectures and the limits of simulated classroom noise.
 
 ## Languages and tools
 

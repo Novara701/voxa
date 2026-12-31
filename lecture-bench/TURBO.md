@@ -16,6 +16,12 @@ We reused the [original recordings and interference](LECTURER.md) and the [same 
 
 The +15 dB test used the same three background voices mixed at a lower level. We did not measure a specific microphone or distance. In the focus rows the browser separator used the other half of each clean utterance as the voice reference. That is easier than collecting a clear voice sample in a noisy room. These clips have been used for development.
 
+### Chrome running offline
+
+We passed the same ten filtered +5 dB clips to the compiled speech worker with the Turbo pack imported and Chrome offline. **Turbo made 31 edits in 177 words (17.5%)**. The [previous Chrome run with Small](LECTURER.md) made 63 (35.6%). The two runtimes produced different words on some clips. For the web app and desktop launcher, the Chrome result is the closer comparison.
+
+The ten recognition calls took about 16 minutes 32 seconds combined on an Intel Core 5 210H while other jobs were running. This includes loading the model after restarts and excludes the time to filter the audio. The worker uses one WebAssembly thread. The four-thread native CPU test took about 104 seconds for the same audio. Longer chunks, hardware and system load all affect throughput. Use a smaller model for live transcription.
+
 ## University lectures
 
 We used six excerpts from inaugural lectures at King’s College London, with 564 words in the published transcripts. Each lecturer contributed three excerpts.
@@ -31,6 +37,9 @@ The publisher’s text appears to contain transcription mistakes and edits. We k
 | --- | ---: | ---: |
 | Original recording | 86 edits (15.2%) | 73 edits (12.9%) |
 | Three added voices, +5 dB | 193 edits (34.2%) | 105 edits (18.6%) |
+| Three added voices, +15 dB | Untested | 75 edits (13.3%) |
+
+Results varied by speaker. With three voices added at +5 dB, Turbo needed 69 edits for the 269 reference words in Alao’s excerpts (25.7%) and 36 for the 295 in Olonisakin’s (12.2%). The different recordings and the quality of the two published transcripts can affect that comparison.
 
 In an additional +5 dB run with Turbo, a native approximation of Lecturer focus produced **110 edits (19.5%)**. We used the same speaker encoder, separator and soft mask, with one five-second sample from just before each lecturer’s first excerpt. The filter helped the short read sentences and slightly worsened the lecture result. Save the original. Try unfiltered transcription first and compare the two versions against playback.
 
@@ -45,7 +54,7 @@ We also tested the [24 additional speakers](RESULTS.md) with three competing voi
 Run the following in the chrome directory with Python 3. The results include all ten clips. Word error rate is the total number of insertions, deletions and substitutions divided by the number of reference words. Numbers remain as written.
 
 ```sh
-python3 score.py native-*.json small-focused.json
+python3 score.py native-*.json small-focused.json turbo-focused.json
 ```
 
 For a new run, follow the [browser preparation steps](BROWSER.md) and [lecturer model setup](LECTURER.md). Put Voxa-Small.voxa and Voxa-Turbo.voxa in the repository root. Set VOXA_MODELS_DIR to an absolute path containing the lecturer weights. From the chrome directory, export the filtered samples once and use the same samples with both local models. The native test reads the raw predictions before the repetition check.
