@@ -11,7 +11,7 @@ def count(a,b):
 refs=json.load(open('classroom/references.json'))
 for file in sys.argv[1:] or ['tiny-false.json','base-false.json','base-true.json']:
  records=json.load(open(file))
- for what in ['clean','noisy','crowd']:
+ for what in ['clean','noisy','crowd','focused','close']:
   rows=[r for r in records if r['kind']==what]
   if not rows:continue
   words=sum(len(tok(refs[r['i']])) for r in rows)

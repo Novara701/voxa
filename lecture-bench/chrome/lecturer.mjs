@@ -60,42 +60,52 @@ try {
   p.on('console', (m) => console.log(m.text().slice(0, 180)))
   p.on('pageerror', (e) => console.log(e.message))
   await p.goto('http://127.0.0.1:4971')
-  await p.evaluate(async () => {
-    const cache = await caches.open('transformers-cache')
-    for (const model of ['base', 'small'])
-      for (const path of [
-        'config.json',
-        'generation_config.json',
-        'preprocessor_config.json',
-        'tokenizer.json',
-        'tokenizer_config.json',
-        'onnx/decoder_model_merged_quantized.onnx',
-        'onnx/encoder_model_quantized.onnx',
-      ]) {
-        const response = await fetch(
-          '/models/Xenova/whisper-' + model + '.en/' + path,
-        )
-        await cache.put(
-          'https://huggingface.co/Xenova/whisper-' +
-            model +
-            '.en/resolve/main/' +
-            path,
-          response,
-        )
-      }
-  })
-  console.log('Cached locally')
   const model = process.argv[2] || 'small',
     test = process.argv[3] || 'focused'
   if (
-    !['base', 'small'].includes(model) ||
-    !['focused', 'dry', 'close'].includes(test)
+    !['base', 'small', 'turbo', 'export'].includes(model) ||
+    !['focused', 'dry', 'close'].includes(test) ||
+    (model === 'export' && test !== 'focused')
   )
-    throw Error('Choose base or small and focused, dry or close')
+    throw Error(
+      'Choose base, small or turbo and focused, dry or close. Use export focused for native tests.',
+    )
+  if (model !== 'export') {
+    const repo =
+      model === 'turbo'
+        ? 'onnx-community/whisper-large-v3-turbo'
+        : 'Xenova/whisper-' + model + '.en'
+    const revision =
+      model === 'turbo' ? '20ccdf3fb3c2a33b7f66a4da0ce50b4b1c2db0c0' : 'main'
+    const files = JSON.parse(readFileSync('../../src/modelFiles.json'))[model]
+    await p.evaluate(
+      async ({ repo, revision, files }) => {
+        const cache = await caches.open('transformers-cache')
+        for (const [path, [size]] of Object.entries(files)) {
+          const response = await fetch('/models/' + repo + '/' + path)
+          if (
+            !response.ok ||
+            Number(response.headers.get('Content-Length')) !== size
+          )
+            throw Error('Missing or incomplete file: ' + path)
+          await cache.put(
+            'https://huggingface.co/' +
+              repo +
+              '/resolve/' +
+              revision +
+              '/' +
+              path,
+            response,
+          )
+        }
+      },
+      { repo, revision, files },
+    )
+  }
   await p.evaluate(
     async ([wh, lec, model, test]) => {
       const worker = (path) => new Worker(path, { type: 'module' })
-      const w = worker('/assets/' + wh),
+      const w = model === 'export' ? null : worker('/assets/' + wh),
         sep = worker('/assets/' + lec)
       const job = (worker, data) =>
         new Promise((yes, no) => {
@@ -160,12 +170,17 @@ try {
 
         return { stats, out }
       }
-      let next = extract(0),
-        final
+      let next = extract(0)
       window.run = async (i) => {
         const { stats, out } = await next
         if (i < 9) next = extract(i + 1)
-        else final = out
+        if (!w) {
+          const bytes = new Uint8Array(out.buffer)
+          let raw = ''
+          for (let k = 0; k < bytes.length; k += 16000)
+            raw += String.fromCharCode(...bytes.subarray(k, k + 16000))
+          return { raw: btoa(raw) }
+        }
         const data = await job(w, { model, audio: out })
         return { ...stats, kind: 'crowd', text: data.text }
       }
@@ -175,6 +190,13 @@ try {
   const results = []
   for (let i = 0; i < 10; i++) {
     const r = await p.evaluate((i) => window.run(i), i)
+    if (model === 'export') {
+      writeFileSync(
+        resolve(folder, 'focused' + i + '.f32'),
+        Buffer.from(r.raw, 'base64'),
+      )
+      continue
+    }
     console.log(i, r.text)
     results.push(r)
     writeFileSync(

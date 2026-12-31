@@ -16,6 +16,7 @@ __pycache__/
 *.pem
 *.key
 data/
+*.f32
 *.wav
 *.webm
 *.m4a

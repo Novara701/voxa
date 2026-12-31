@@ -1,3 +1,4 @@
+import { bundledModel } from './speechModels'
 import { Navigation, LegalLinks, StorageDetails, type Page } from './Navigation'
 import { LecturerPanel } from './LecturerPanel'
 import { forgetLecturer, separate } from './lecturer'
@@ -156,7 +157,7 @@ function App() {
   const [useClean, setUseClean] = useState(false)
   const [requested, setRequested] = useState(false)
   useEffect(() => {
-    if (portable && prefs.model !== 'small') void offline.setup(prefs.model)
+    if (portable && bundledModel(prefs.model)) void offline.setup(prefs.model)
   }, [])
   useEffect(() => {
     setUseClean(false)
@@ -248,6 +249,29 @@ function App() {
       window.removeEventListener('beforeunload', onLeave)
     }
   }, [current])
+  function selectModel(model: Prefs['model']) {
+    if (model !== prefs.model && !job && !current && !offline.busy) cancel()
+    if (model === 'turbo' && mode === modes[0]) {
+      setMode(modes[2])
+      setRequested(false)
+      notify('Turbo is for saved recordings. Transcribe later is selected.')
+    }
+    update({ model })
+  }
+  function chooseMode(next: Mode) {
+    if (next === modes[0] && prefs.model === 'turbo') {
+      const model =
+        offline.available.find(bundledModel) ??
+        (offline.available.includes('small') ? 'small' : 'base')
+      selectModel(model)
+      notify(
+        'Live text uses ' +
+          modelTitle(model) +
+          '. Select Turbo again for saved recordings.',
+      )
+    }
+    setMode(next)
+  }
   function update(p: Partial<Prefs>) {
     setPrefs({ ...prefs, ...p })
   }
@@ -635,7 +659,9 @@ function App() {
           part = await separate(part, (fraction) => {
             if (token === jobToken.current)
               setPercent(
-                Math.floor((100 * (from + fraction * (end - from))) / a.length),
+                Math.floor(
+                  (100 * (from + (fraction * (end - from)) / 2)) / a.length,
+                ),
               )
           })
           const pcm = Int16Array.from(
@@ -646,8 +672,14 @@ function App() {
         } else if (prefs.lecture && prefs.noise !== 'Off')
           part = await lectureAudio(part, prefs.noise === 'Strong')
         if (token !== jobToken.current) return
-        setProgress('Transcribing on this device…')
-        setPercent(Math.floor((100 * (targeting ? end : from)) / a.length))
+        setProgress(
+          prefs.model === 'turbo'
+            ? 'Transcribing with Turbo on this device. This can take longer than playback.'
+            : 'Transcribing on this device…',
+        )
+        setPercent(
+          Math.floor((100 * (targeting ? (from + end) / 2 : from)) / a.length),
+        )
         if (speech(part, !prefs.lecture && prefs.focus)) {
           const result = await recognize(
             prefs.model,
@@ -1030,7 +1062,7 @@ function App() {
     if (!lecture) clearVoice()
     const model =
       lecture &&
-      prefs.model !== 'small' &&
+      bundledModel(prefs.model) &&
       (offline.available.includes('base') || !offline.saved)
         ? 'base'
         : prefs.model
@@ -1051,7 +1083,7 @@ function App() {
                 key={m}
                 className={mode === m ? 'chosen' : ''}
                 aria-pressed={mode === m}
-                onClick={() => setMode(m)}
+                onClick={() => chooseMode(m)}
               >
                 <Icon size={18} />
                 {m}
@@ -1327,8 +1359,8 @@ function App() {
         <div>
           <strong>English speech model</strong>
           <small>
-            Tiny is fastest. Base balances speed and accuracy. Small is slower
-            and best suited to saved lectures on laptops.
+            Use Tiny or Base for live text. Small needs more memory. Turbo is
+            for saved recordings on laptops.
           </small>
         </div>
         <label className="select">
@@ -1336,13 +1368,12 @@ function App() {
             aria-label="Speech model"
             disabled={!!job || offline.busy}
             value={prefs.model}
-            onChange={(e) =>
-              update({ model: e.target.value as Prefs['model'] })
-            }
+            onChange={(e) => selectModel(e.target.value as Prefs['model'])}
           >
             <option value="tiny">Whisper Tiny</option>
             <option value="base">Whisper Base</option>
             <option value="small">Whisper Small</option>
+            <option value="turbo">Whisper Turbo</option>
           </select>
           <ChevronDown />
         </label>
@@ -1814,7 +1845,7 @@ function App() {
                 <OfflinePanel
                   state={offline}
                   model={prefs.model}
-                  choose={(model) => update({ model })}
+                  choose={selectModel}
                   locked={!!job || !!current}
                 />
                 {requested && (

@@ -2,6 +2,8 @@
 
 In a small simulation, **Whisper Small with Lecturer focus reached 35.6% word error rate**, down from 57.6% with the previous Base setup. Most of the gain came from switching to Small. The filter helped Small on two clips, hurt it on one and left the error count unchanged on seven. With Base it increased the total error count. Keep the original recording and compare transcripts before relying on a filtered version.
 
+See the [follow-up with Whisper Turbo](TURBO.md) for saved lectures.
+
 ## Three competing voices
 
 Each row uses the same ten clips, 177 reference words and the same three interfering speakers. The target is 5 dB louder than the combined interference. Lower is better.

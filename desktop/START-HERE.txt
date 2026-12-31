@@ -45,6 +45,12 @@ VOXA    |    Offline lecture recorder
    open Offline setup, select Whisper Small and import Voxa-Small.voxa.
    This separate file is optional and is not included in this folder.
 
+   Whisper Turbo is an optional 1.09 GB pack for saved lectures. Select
+   Whisper Turbo in Offline setup and import Voxa-Turbo.voxa. Choose
+   Transcribe later. A laptop with spare memory is recommended. Processing
+   can take much longer than playback. Try a short clip first. Choose Base
+   or Tiny for live text. Keep Turbo on a USB drive for offline setup.
+
 5. Compare Reduce background noise with the original in a saved recording.
    Strong filtering can distort speech. Check numbers, names and quotations.
    No setting guarantees isolation when people speak at the same time.

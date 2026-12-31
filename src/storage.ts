@@ -21,7 +21,7 @@ export type Prefs = {
   quality: number
   noise: 'Off' | 'Standard' | 'Strong'
   device: string
-  model: 'tiny' | 'base' | 'small'
+  model: 'tiny' | 'base' | 'small' | 'turbo'
   focus: boolean
   lecture: boolean
   terms: string

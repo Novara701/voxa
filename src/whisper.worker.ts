@@ -1,6 +1,8 @@
+import { speechSource } from './speechModels'
 import { coursePrompt } from './terms'
 import { env, pipeline } from '@huggingface/transformers'
-env.allowLocalModels = false
+env.allowLocalModels = true
+env.allowRemoteModels = false
 env.useBrowserCache = true
 const wasm = env.backends.onnx.wasm!
 wasm.numThreads = 1
@@ -14,12 +16,17 @@ wasm.wasmPaths = {
 let recognizer: any
 self.onmessage = async ({ data: { audio, model, id, terms } }) => {
   try {
+    const turbo = model === 'turbo'
     if (!recognizer) {
+      const { repo, revision } = speechSource(model)
+      // All speech files are imported or downloaded and checked in Offline setup.
+      // Let Transformers.js read the browser cache without fetching missing weights.
       const progress = new Map<string, number>()
       recognizer = await (pipeline as any)(
         'automatic-speech-recognition',
-        'Xenova/whisper-' + model + '.en',
+        repo,
         {
+          revision,
           device: 'wasm',
           dtype: 'q8',
           progress_callback: (p: any) => {
@@ -41,13 +48,14 @@ self.onmessage = async ({ data: { audio, model, id, terms } }) => {
       return
     }
     const options = {
+      ...(turbo ? { language: 'english', task: 'transcribe' } : {}),
       return_timestamps: false,
       do_sample: false,
       num_beams: 1,
       max_new_tokens: Math.min(220, Math.ceil((audio.length / 16000) * 8) + 10),
     }
     const prefix = terms?.trim()
-      ? coursePrompt(recognizer.tokenizer, terms)
+      ? coursePrompt(recognizer.tokenizer, terms, turbo)
       : null
     let text: string
     if (prefix) {

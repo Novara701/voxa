@@ -1,6 +1,6 @@
 # Recording a lecture
 
-Start with the microphone close to the lecturer. With permission, open **Lecturer focus** on the recorder. Choose **Measure room** for three seconds while the lecturer is silent, then **Sample voice** for five seconds of speech using the same microphone and position. A low reading suggests moving closer. This estimate compares average energy in the two recordings. It cannot identify other people who talk during the measurement.
+Start with the microphone close to the lecturer. With permission, open **Lecturer focus** on the recorder. Choose **Measure room** for three seconds while the lecturer is silent, then **Sample voice** for five seconds of speech using the same microphone and position. Aim for about +15 dB. If the reading is lower, move closer and repeat both measurements. This is a placement guide and cannot predict the number of errors. This estimate compares average energy in the two recordings. It cannot identify other people who talk during the measurement.
 
 In **Offline setup**, save the **21.2 MB lecturer filter** separately or import Voxa-Lecturer.voxa. The desktop edition includes these weights. Choose **Load lecturer filter** there before closing the launcher. After the filter is present, choose **Turn on lecturer focus** with the captured voice or another short, clear recording. Only the first five seconds are used. The voice profile is held in the worker for this tab. Forget it before changing classes. Reloading clears it. A recording chosen from your library remains in the library until deleted.
 
@@ -9,6 +9,10 @@ The optional filter estimates the lecturer’s contribution in each frequency ba
 **Recommended for long classes.** Use **Transcribe later**. Open the saved audio, enable Lecturer focus and choose **Transcribe with lecturer focus**. Check against original playback. Save the filtered WAV before leaving the recording. The app keeps the source recording and the most recent alternate text when it changes. Compare transcripts lets you switch back. For live sessions, focus runs on short sections and text may fall behind. Recording continues if the device cannot keep up.
 
 **Larger offline model.** [Whisper Small English](https://huggingface.co/Xenova/whisper-small.en) is optional, about 251 MB. It is best suited to a laptop with spare RAM. Use **Offline setup → Whisper Small → Save for offline use** once or import Voxa-Small.voxa. This pack is separate from the desktop ZIP to keep the basic download smaller. The app will never automatically download Small on launch. [Read the speech and interference comparison](../lecture-bench/LECTURER.md) before choosing a setup.
+
+**Whisper Turbo for saved lectures.** On a laptop, choose **Offline setup → Whisper Turbo**. Use **Import .voxa** with Voxa-Turbo.voxa from a USB drive, or **Save for offline use** once on Wi-Fi. Allow space for the 1.09 GB model, your recording and temporary files. Wait for **Ready offline** and test a short clip in airplane mode. Turbo can take many times the length of the recording. Keep the tab open and the computer awake. Choosing live transcription switches to a smaller model. Select Turbo again to process a saved recording.
+
+When voices overlap, try the original recording first with noise reduction off. Then try Lecturer focus with a clear sample. Compare the two transcripts against playback before keeping one. The [lecture tests](../lecture-bench/TURBO.md) show why the cleaner recording matters.
 
 ## Before the first lecture
 

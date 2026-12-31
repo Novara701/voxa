@@ -1,7 +1,7 @@
-// These are the English Whisper tokenizer's start-of-previous-text,
-// start-of-transcript and no-timestamp control tokens. Limit the context so
-// 220 generated tokens and the prompt always fit the 448-token decoder.
-export function coursePrompt(tokenizer: any, terms: string) {
+// Turbo uses Whisper's multilingual vocabulary. The start and previous-text
+// tokens differ from the English-only checkpoints. Force English transcription
+// and keep the vocabulary plus generated text inside the decoder's 448 slots.
+export function coursePrompt(tokenizer: any, terms: string, turbo = false) {
   const hints: number[] = []
   for (const term of terms
     .split(/[,\n]/)
@@ -14,10 +14,13 @@ export function coursePrompt(tokenizer: any, terms: string) {
     })
     if (
       ids.length &&
-      ids.every((id) => id < 50256) &&
+      ids.every((id) => id < (turbo ? 50257 : 50256)) &&
       hints.length + ids.length <= 160
     )
       hints.push(...ids)
   }
-  return hints.length ? [50360, ...hints, 50257, 50362] : null
+  if (!hints.length) return null
+  return turbo
+    ? [50362, ...hints, 50258, 50259, 50360, 50364]
+    : [50360, ...hints, 50257, 50362]
 }

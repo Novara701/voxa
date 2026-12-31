@@ -11,8 +11,9 @@ import { join, dirname, resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 const manifest = JSON.parse(readFileSync('src/modelFiles.json', 'utf8'))
-// Keep the larger model a separate opt-in pack. No extra network use on first launch.
+// Keep the larger models in separate opt-in packs. No extra network use on first launch.
 delete manifest.small
+delete manifest.turbo
 manifest.lecturer = JSON.parse(readFileSync('src/lecturerFiles.json', 'utf8'))
 const cache = resolve(process.env.VOXA_MODELS_DIR || 'models')
 const dest = resolve(process.argv[2] || 'portable')

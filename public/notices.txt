@@ -6,6 +6,8 @@ Nigerian Accented English dataset by Benjamin Ogbonna. Samples from the test spl
 
 DejaVu Sans. See font-license.txt.
 
+Whisper large-v3-turbo. Optional quantized ONNX conversion by the ONNX Community, MIT license. https://huggingface.co/onnx-community/whisper-large-v3-turbo
+
 Whisper by OpenAI. https://github.com/openai/whisper
 
 MIT License

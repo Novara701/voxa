@@ -13,7 +13,7 @@
   &nbsp; · &nbsp;
   <a href="docs/recording.md">Recording guide</a>
   &nbsp; · &nbsp;
-  <a href="lecture-bench/LECTURER.md">Accuracy tests</a>
+  <a href="lecture-bench/TURBO.md">Accuracy tests</a>
 </p>
 
 <picture>
@@ -40,6 +40,7 @@ If several people need the same model, download it once. Use **Save model file**
 | Whisper Tiny | 43 MB | Live text falls behind on your phone |
 | Whisper Base | 79 MB | A good starting point for most classes |
 | Whisper Small | 251 MB | You have a laptop and can transcribe after class |
+| Whisper Turbo | 1.09 GB | Saved lectures on a laptop with spare memory. Processing can take much longer than playback. |
 
 **Keep a copy of important recordings.** The web app stores your library in the current browser profile. Clearing site data can erase it. A different device or web address opens a separate library.
 
@@ -47,7 +48,7 @@ If several people need the same model, download it once. Use **Save model file**
 
 With the lecturer’s permission, take a five-second sample of their voice while the room is quiet. **Lecturer focus** uses that sample to reduce competing voices. The optional filter is about 21 MB. It can miss words, so Voxa keeps the original audio and lets you compare transcripts.
 
-In our [Nigerian English test](lecture-bench/LECTURER.md), we mixed ten short recordings with three other voices. Switching from Base to Small reduced the word error rate from **57.6% to 39.5%**. Adding Lecturer focus brought Small to **35.6%**, but made Base slightly worse. These are simulated conditions. We still need recordings from real lecture halls.
+On ten Nigerian English clips mixed with three competing voices, switching from Small to Turbo with Lecturer focus reduced word error rate from **35.6% to 15.3%** in a local CPU test. The same speakers were easier to understand when their voices were louder than the conversations around them. [See the measurements](lecture-bench/TURBO.md), including two public lectures and the limits of simulated classroom noise.
 
 ## Languages and tools
 

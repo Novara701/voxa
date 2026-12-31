@@ -22,3 +22,7 @@ In a scratch folder with Playwright Core, copy lecturer.mjs and integrity.mjs fr
 ## Navigation and storage
 
 Copy `navigation.mjs` to a scratch folder with Playwright Core and run `node navigation.mjs` against the production preview on port 4173. An optional URL argument selects another deployment. Set `VOXA_SCREENSHOTS=1` to capture the layouts. The test uses a clean profile, checks the sample byte count, switches themes, collapses the sidebar, reloads offline, opens each policy page and exercises the mobile drawer.
+
+## Whisper Turbo
+
+Copy `turbo.mjs` into the same scratch folder with Playwright Core and a short, clear `mic.wav`. Put the 1.09 GB `Voxa-Turbo.voxa` pack there or set `VOXA_TURBO_PACK` to its full path. Run `node turbo.mjs` against the production preview on port 4173. The test checks narrow-screen layout, imports the pack with networking disabled, restarts offline, transcribes the WAV, returns to a smaller live model and checks for external requests. Set `CHROME_PATH` if needed. This smoke test checks operation. Use the [separate benchmark](../lecture-bench/TURBO.md) to measure errors.

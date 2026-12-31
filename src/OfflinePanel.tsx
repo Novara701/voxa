@@ -1,3 +1,4 @@
+import { bundledModel } from './speechModels'
 import { match, cancelMatch, hasSpeakerFiles } from './speaker'
 import { useState, useEffect, useRef } from 'react'
 import {
@@ -213,22 +214,28 @@ export function OfflinePanel({
             <small>
               {m === 'base'
                 ? 'For lectures'
-                : m === 'small'
-                  ? 'Slower · for laptops'
-                  : 'Faster on phones'}{' '}
+                : m === 'turbo'
+                  ? 'Saved audio · laptop'
+                  : m === 'small'
+                    ? 'Slower · for laptops'
+                    : 'Faster on phones'}{' '}
               · {modelSize(m)}
             </small>
           </button>
         ))}
       </div>
       <p>
-        {s.saved
-          ? 'The selected model is stored in this browser.'
-          : model === 'small'
-            ? 'Optional larger model for saved lectures. Requires more memory and time. Use Wi-Fi once or import the file.'
-            : portable
-              ? 'The model is included in the desktop folder. Loading it uses no internet data.'
-              : 'Use Wi-Fi once or import a model from another device. The recorder also works without a model.'}
+        {model === 'turbo'
+          ? s.saved
+            ? 'Turbo is saved. Use Transcribe later on a laptop. Select Base or Small for live text.'
+            : 'For saved recordings on a laptop with plenty of memory. Can take much longer than playback. Import the 1.09 GB pack by USB or download once on Wi-Fi.'
+          : s.saved
+            ? 'The selected model is stored in this browser.'
+            : model === 'small'
+              ? 'Optional larger model for saved lectures. Requires more memory and time. Use Wi-Fi once or import the file.'
+              : portable
+                ? 'The model is included in the desktop folder. Loading it uses no internet data.'
+                : 'Use Wi-Fi once or import a model from another device. The recorder also works without a model.'}
       </p>
       {s.busy ? (
         <div className="job">
@@ -255,7 +262,7 @@ export function OfflinePanel({
             )}
             {s.saved
               ? 'Verify files'
-              : portable && model !== 'small'
+              : portable && bundledModel(model)
                 ? 'Load from folder'
                 : 'Save for offline use'}
           </button>

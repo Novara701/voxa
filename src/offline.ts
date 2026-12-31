@@ -2,31 +2,36 @@ import speechFiles from './modelFiles.json'
 import lecturer from './lecturerFiles.json'
 const files = { ...speechFiles, lecturer }
 type Pack = keyof typeof files
-import type { Prefs } from './storage'
-export type Model = Prefs['model']
-export const models = ['base', 'tiny', 'small'] as const
+import { bundledModel, speechSource } from './speechModels'
+export { models, type Model } from './speechModels'
 export const modelTitle = (m: Pack) =>
   m === 'lecturer'
     ? 'Lecturer focus'
-    : m === 'small'
-      ? 'Whisper Small'
-      : m === 'base'
-        ? 'Whisper Base'
-        : 'Whisper Tiny'
+    : m === 'turbo'
+      ? 'Whisper Turbo'
+      : m === 'small'
+        ? 'Whisper Small'
+        : m === 'base'
+          ? 'Whisper Base'
+          : 'Whisper Tiny'
 export const portable =
   document.querySelector('meta[name="voxa-portable"]') !== null
-const key = (model: Pack, name: string) =>
-  model === 'lecturer'
-    ? 'https://huggingface.co/saynaai/doom-v1/resolve/a9a99f8f1a1e14cae0ed96a8c28b534097dcb6a6/onnx/' +
+const key = (model: Pack, name: string) => {
+  if (model === 'lecturer')
+    return (
+      'https://huggingface.co/saynaai/doom-v1/resolve/a9a99f8f1a1e14cae0ed96a8c28b534097dcb6a6/onnx/' +
       name
-    : 'https://huggingface.co/Xenova/whisper-' +
-      model +
-      '.en/resolve/main/' +
-      name
+    )
+  const { repo, revision } = speechSource(model)
+  return 'https://huggingface.co/' + repo + '/resolve/' + revision + '/' + name
+}
 const entries = (m: Pack) =>
   Object.entries(files[m]) as [string, [number, string]][]
 const bytes = (m: Pack) => entries(m).reduce((sum, [_, [n]]) => sum + n, 0)
-export const modelSize = (m: Pack) => Math.ceil(bytes(m) / 1e6) + ' MB'
+export const modelSize = (m: Pack) =>
+  m === 'turbo'
+    ? (bytes(m) / 1e9).toFixed(2) + ' GB'
+    : Math.ceil(bytes(m) / 1e6) + ' MB'
 export async function cachedModel(m: Pack) {
   if (!('caches' in window)) return false
   const cache = await caches.open('transformers-cache')
@@ -71,7 +76,7 @@ export async function prepare(
     )
   const cache = await caches.open('transformers-cache')
   const total = bytes(m)
-  const bundled = portable && m !== 'small'
+  const bundled = portable && (m === 'lecturer' || bundledModel(m))
   if (source && source.size !== total)
     throw Error(
       'This file does not match ' +

@@ -1,0 +1,61 @@
+# Whisper Turbo for saved lectures
+
+The target is fewer than ten word errors per hundred reference words when students talk over the lecturer. **Voxa has not established that level of accuracy in a noisy classroom.** Turbo improved the results on the short Nigerian English test and on two recorded university lectures. The biggest improvement came when the lecturer was easier to hear.
+
+## Ten Nigerian English speakers
+
+We reused the [original recordings and interference](LECTURER.md) and the [same scoring rules](BROWSER.md). There are 177 reference words across 86.36 seconds. The level difference is between the target and three other voices combined. All rows in this table use Transformers.js 3.8.1 on a local CPU with quantized ONNX weights, four threads and greedy decoding. The recognizer received audio only, with no course terms, reference text or correction pass.
+
+| Target above other voices | Model | Lecturer focus | Word edits | Word error rate |
+| --- | --- | --- | ---: | ---: |
+| +5 dB | Small | On | 63 | 35.6% |
+| +5 dB | Turbo | On | 27 | 15.3% |
+| +5 dB | Turbo | Off | 37 | 20.9% |
+| +15 dB | Small | Off | 33 | 18.6% |
+| +15 dB | Turbo | Off | 11 | 6.2% |
+
+The +15 dB test used the same three background voices mixed at a lower level. We did not measure a specific microphone or distance. In the focus rows the browser separator used the other half of each clean utterance as the voice reference. That is easier than collecting a clear voice sample in a noisy room. These clips have been used for development.
+
+## University lectures
+
+We used six excerpts from inaugural lectures at King’s College London, with 564 words in the published transcripts. Each lecturer contributed three excerpts.
+
+| Recording and transcript | Excerpts (minutes and seconds) |
+| --- | --- |
+| [Abiodun Alao](https://alcafricanradio.com/index.php/audio/africa-a-voice-to-be-heard-not-a-problem-to-be-solved-abiodun-alao/) · [PDF](https://alcafricanradio.com/wp-content/uploads/2025/03/Inaugural-Lecture-Abiodun-Alao.pdf) | 17:00–17:41, 32:00–32:39, 48:01–48:44 |
+| [Funmi Olonisakin](https://alcafricanradio.com/index.php/audio/leadership-and-conversation-in-dialogue-funmi-olonisakin/) · [PDF](https://alcafricanradio.com/wp-content/uploads/2025/03/Prof.-Funmi-Inaugural-Lecture.pdf) | 17:14–17:54, 32:01–32:44, 48:08–48:46 |
+
+The publisher’s text appears to contain transcription mistakes and edits. We kept it unchanged for both models. The percentages below measure **disagreement with that text**. They cannot establish the true word error rate. No recordings or transcripts from these lectures are distributed here.
+
+| Audio | Small | Turbo |
+| --- | ---: | ---: |
+| Original recording | 86 edits (15.2%) | 73 edits (12.9%) |
+| Three added voices, +5 dB | 193 edits (34.2%) | 105 edits (18.6%) |
+
+In an additional +5 dB run with Turbo, a native approximation of Lecturer focus produced **110 edits (19.5%)**. We used the same speaker encoder, separator and soft mask, with one five-second sample from just before each lecturer’s first excerpt. The filter helped the short read sentences and slightly worsened the lecture result. Save the original. Try unfiltered transcription first and compare the two versions against playback.
+
+We decoded mono 16 kHz audio, adjusting each endpoint within half a second to a quiet 60 ms interval. For the competing voices we repeated the clean clips numbered 0, 3 and 6 from the ten-speaker test at equal RMS levels, with circular offsets drawn from NumPy’s default random generator seeded with 6314. Each excerpt was split at the quietest 50 ms interval between 21 and 24 seconds. We joined each pair of predictions before scoring. These are real lectures with simulated interruptions. Neither recording captures a student’s phone in a crowded Nigerian lecture hall.
+
+## A separate group of speakers
+
+We also tested the [24 additional speakers](RESULTS.md) with three competing voices at +5 dB, without focus. Small made 101 edits in 295 words (34.2%). Turbo produced a long repetition on one clip. Its raw output made 122 edits (41.4%). Applying Voxa’s existing repetition check to that output gave 71 edits (24.1%). The check replaced the whole passage with `[unclear]` and all nine missing words counted as errors. The lower figure does not mean those words were recovered.
+
+## Reproduce the ten-speaker comparison
+
+Run the following in the chrome directory with Python 3. The results include all ten clips. Word error rate is the total number of insertions, deletions and substitutions divided by the number of reference words. Numbers remain as written.
+
+```sh
+python3 score.py native-*.json small-focused.json
+```
+
+For a new run, follow the [browser preparation steps](BROWSER.md) and [lecturer model setup](LECTURER.md). Put Voxa-Small.voxa and Voxa-Turbo.voxa in the repository root. Set VOXA_MODELS_DIR to an absolute path containing the lecturer weights. From the chrome directory, export the filtered samples once and use the same samples with both local models. The native test reads the raw predictions before the repetition check.
+
+```sh
+python3 make_class.py
+node lecturer.mjs export focused
+node native.mjs ../../Voxa-Small.voxa focused close
+node native.mjs ../../Voxa-Turbo.voxa focused crowd close
+python3 score.py native-*-rerun.json
+```
+
+To repeat the browser run, unpack the Turbo model using the [Small unpacking example](LECTURER.md), replacing the manifest key with `turbo`, the input path with the Turbo pack and the destination model directory with `onnx-community/whisper-large-v3-turbo`. Run `node lecturer.mjs turbo focused` and `python3 score.py turbo-focused-rerun.json`. Browser results can differ from native CPU results. See the [offline smoke test](../tests/README.md#whisper-turbo) and the [CPU tool](../docs/development.md#local-cpu-transcription) for saved recordings.

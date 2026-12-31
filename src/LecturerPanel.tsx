@@ -165,7 +165,8 @@ export function LecturerPanel({
         <strong>Check microphone placement</strong>
         <small>
           Set the device near the lecturer. Measure the room while the lecturer
-          is silent, then sample their speech from the same spot.
+          is silent, then sample their speech from the same spot. Aim for about
+          +15 dB. If the reading is lower, move closer and repeat both steps.
         </small>
         <div className="voiceBtns">
           <button
@@ -265,7 +266,8 @@ export function LecturerPanel({
       <small>
         Experimental. Filtering can remove words or let students through. It can
         run slower than the recording. For long classes, choose Transcribe
-        later. For accuracy, try Whisper Small on a laptop.
+        later. On a laptop, try Whisper Turbo and compare the results with focus
+        on and off.
       </small>
       {issue && (
         <p role="alert" className="setupError">

@@ -88,5 +88,35 @@
       835,
       "e082c1ad251541bf277967a703252cddd4bb37a71a43737e03d050c22ec08238"
     ]
+  },
+  "turbo": {
+    "config.json": [
+      1332,
+      "35cd83669f75bc2867f3b3a4461850392d5e308cd6ea951c3700539883c28df1"
+    ],
+    "generation_config.json": [
+      3897,
+      "16f95291d2f47c944d3c2b19390bba7965666555c1ea2a0bdc850d1fab45612f"
+    ],
+    "onnx/decoder_model_merged_quantized.onnx": [
+      439936716,
+      "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d"
+    ],
+    "onnx/encoder_model_quantized.onnx": [
+      644822195,
+      "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9"
+    ],
+    "preprocessor_config.json": [
+      340,
+      "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+    ],
+    "tokenizer.json": [
+      2480617,
+      "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
+    ],
+    "tokenizer_config.json": [
+      282843,
+      "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389"
+    ]
   }
 }
