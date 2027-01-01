@@ -112,7 +112,6 @@ try {
   console.log('PASS offline live Turbo')
 } catch (e) {
   console.log('errors', errors, remote)
-  console.log((await p.locator('body').innerText()).slice(-420))
   throw e
 } finally {
   await b.close()

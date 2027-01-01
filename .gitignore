@@ -21,6 +21,8 @@ data/
 *.webm
 *.m4a
 qa-profile-*/
+focused-result.json
+plain-result.json
 
 # Downloaded weights, datasets and generated test files
 models/

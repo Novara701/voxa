@@ -1,4 +1,4 @@
-# Whisper Turbo for saved lectures
+# Whisper Turbo for live and saved lectures
 
 The target is fewer than ten word errors per hundred reference words when students talk over the lecturer. **Voxa has not established that level of accuracy in a noisy classroom.** Turbo improved the results on the short Nigerian English test and on two recorded university lectures. The biggest improvement came when the lecturer was easier to hear.
 
@@ -20,7 +20,7 @@ The +15 dB test used the same three background voices mixed at a lower level. We
 
 We passed the same ten filtered +5 dB clips to the compiled speech worker with the Turbo pack imported and Chrome offline. **Turbo made 31 edits in 177 words (17.5%)**. The [previous Chrome run with Small](LECTURER.md) made 63 (35.6%). The two runtimes produced different words on some clips. The Chrome run represents the web app and the standard desktop launcher. The optional live launcher uses native CPU inference.
 
-The ten recognition calls took about 16 minutes 32 seconds combined on an Intel Core 5 210H while other jobs were running. This includes loading the model after restarts and excludes the time to filter the audio. The worker uses one WebAssembly thread. The four-thread native CPU test took about 104 seconds for the same audio. Longer chunks, hardware and system load all affect throughput. Use a smaller model for live transcription.
+The ten recognition calls took about 16 minutes 32 seconds combined on an Intel Core 5 210H while other jobs were running. This includes loading the model after restarts and excludes the time to filter the audio. The worker uses one WebAssembly thread. The four-thread native CPU test took about 104 seconds for the same audio. Longer chunks, hardware and system load all affect throughput. For live transcription in the hosted app, use a smaller model. The desktop Turbo launcher is tested below.
 
 ## Using course vocabulary
 
@@ -57,6 +57,19 @@ Results varied by speaker. With three voices added at +5 dB, Turbo needed 69 edi
 In an additional +5 dB run with Turbo, a native approximation of Lecturer focus produced **110 edits (19.5%)**. We used the same speaker encoder, separator and soft mask, with one five-second sample from just before each lecturer’s first excerpt. The filter helped the short read sentences and slightly worsened the lecture result. Save the original. Try unfiltered transcription first and compare the two versions against playback.
 
 We decoded mono 16 kHz audio, adjusting each endpoint within half a second to a quiet 60 ms interval. For the competing voices we repeated the clean clips numbered 0, 3 and 6 from the ten-speaker test at equal RMS levels, with circular offsets drawn from NumPy’s default random generator seeded with 6314. Each excerpt was split at the quietest 50 ms interval between 21 and 24 seconds. We joined each pair of predictions before scoring. These are real lectures with simulated interruptions. Neither recording captures a student’s phone in a crowded Nigerian lecture hall.
+
+### Live microphone simulation
+
+We played the first two Olonisakin excerpts back to back through [Chrome’s simulated microphone](../tests/README.md#live-turbo) for 84 seconds. Both runs used the Linux x64 Turbo launcher on an Intel Core 5 210H, with internet access blocked in the browser. The lecturer was 5 dB above three competing voices combined. We cleared the course terms before starting. For focus we used a separate sample of the lecturer speaking.
+
+| Lecturer focus | First words | Words visible at Stop | Time to finish after Stop | Disagreement with published text |
+| --- | ---: | ---: | ---: | ---: |
+| Off | 18.9 s | 142 | 11.6 s | 59 edits (28.4%) |
+| On | 29.9 s | 64 | 65.1 s | 29 edits (13.9%) |
+
+The last column counts edits against 208 reference words. The live word count uses spaces as displayed. Scoring also splits punctuation. The live recorder chooses its own section boundaries, so these results cover different inputs from the six-excerpt comparison above.
+
+The launcher now starts with a shorter section and can filter the next section while transcribing the previous one. In an earlier build with focus, the first words took 38.7 seconds and the recording took another 95 seconds to finish after Stop. The revised build still fell behind on this laptop. Each timing comes from one run. The improvement with focus here did not hold across all six excerpts.
 
 ## A separate group of speakers
 
