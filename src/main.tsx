@@ -1,3 +1,5 @@
+import { desktopTurbo } from './desktop'
+import { geography } from './vocabulary'
 import { bundledModel } from './speechModels'
 import { Navigation, LegalLinks, StorageDetails, type Page } from './Navigation'
 import { LecturerPanel } from './LecturerPanel'
@@ -98,10 +100,13 @@ function App() {
     [collapsed, collapse] = useState(
       () => localStorage.getItem('voxa.sidebar') === 'closed',
     )
-  const [mode, setMode] = useState<Mode>(() => localStorage.mode || modes[0]),
+  const [mode, setMode] = useState<Mode>(() =>
+      desktopTurbo ? modes[0] : localStorage.mode || modes[0],
+    ),
     [prefs, setPrefs] = useState<Prefs>(() => ({
       ...defaults,
       ...JSON.parse(localStorage.prefs || '{}'),
+      ...(desktopTurbo ? { model: 'turbo' as const } : {}),
     }))
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]),
     [toast, message] = useState(''),
@@ -229,8 +234,16 @@ function App() {
     }
   }, [])
   useEffect(() => {
-    localStorage.prefs = JSON.stringify(prefs)
-    localStorage.mode = mode
+    if (desktopTurbo) {
+      const previous = JSON.parse(localStorage.prefs || '{}')
+      localStorage.prefs = JSON.stringify({
+        ...prefs,
+        model: previous.model || 'base',
+      })
+    } else {
+      localStorage.prefs = JSON.stringify(prefs)
+      localStorage.mode = mode
+    }
   }, [prefs, mode])
   useEffect(() => {
     if (liveText.current)
@@ -251,7 +264,7 @@ function App() {
   }, [current])
   function selectModel(model: Prefs['model']) {
     if (model !== prefs.model && !job && !current && !offline.busy) cancel()
-    if (model === 'turbo' && mode === modes[0]) {
+    if (model === 'turbo' && !desktopTurbo && mode === modes[0]) {
       setMode(modes[2])
       setRequested(false)
       notify('Turbo is for saved recordings. Transcribe later is selected.')
@@ -259,7 +272,7 @@ function App() {
     update({ model })
   }
   function chooseMode(next: Mode) {
-    if (next === modes[0] && prefs.model === 'turbo') {
+    if (next === modes[0] && !desktopTurbo && prefs.model === 'turbo') {
       const model =
         offline.available.find(bundledModel) ??
         (offline.available.includes('small') ? 'small' : 'base')
@@ -407,7 +420,9 @@ function App() {
           },
           targeting,
         )
-        if (targeting)
+        if (s.live.turbo)
+          setWords(['', '', 'Turbo live · listening for the first section…'])
+        else if (targeting)
           setWords([
             '',
             '',
@@ -1195,6 +1210,12 @@ function App() {
             </>
           )}
         </div>
+        {desktopTurbo && prefs.model === 'turbo' && !current && (
+          <p className="liveHint">
+            Turbo on this computer · Keep the launcher open. Live text arrives
+            in sections, usually 8–24 seconds of audio at a time.
+          </p>
+        )}
         {prefs.lecture && (
           <div className="focusRow">
             <button
@@ -1277,6 +1298,25 @@ function App() {
             Whisper uses these as context and can still mishear them. Check the
             result against the audio.
           </small>
+          {prefs.terms?.trim() ? (
+            <button
+              type="button"
+              className="link"
+              onClick={() => update({ terms: '' })}
+            >
+              Clear course terms
+            </button>
+          ) : (
+            <div className="termPresets">
+              <button
+                type="button"
+                className="link"
+                onClick={() => update({ terms: geography })}
+              >
+                Add Nigerian places and languages
+              </button>
+            </div>
+          )}
           <textarea
             aria-label="Course terms"
             placeholder="e.g. Chukwuemeka, Akwa Ibom, thermodynamics"
@@ -1359,8 +1399,9 @@ function App() {
         <div>
           <strong>English speech model</strong>
           <small>
-            Use Tiny or Base for live text. Small needs more memory. Turbo is
-            for saved recordings on laptops.
+            {desktopTurbo
+              ? 'Turbo runs locally in the launcher. Live sections take time to appear.'
+              : 'Use Tiny or Base for live text. Turbo handles saved audio here. The desktop Turbo launcher enables live sections.'}
           </small>
         </div>
         <label className="select">

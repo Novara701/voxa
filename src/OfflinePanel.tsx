@@ -1,3 +1,4 @@
+import { desktopTurbo } from './desktop'
 import { bundledModel } from './speechModels'
 import { match, cancelMatch, hasSpeakerFiles } from './speaker'
 import { useState, useEffect, useRef } from 'react'
@@ -40,7 +41,7 @@ export function useOffline(model: Model) {
   const [app, setApp] = useState(false),
     [available, setAvailable] = useState<Model[]>([]),
     [online, setOnline] = useState(navigator.onLine)
-  const [lecturer, setLecturer] = useState(false)
+  const [lecturer, setLecturer] = useState(desktopTurbo)
   const [speaker, setSpeaker] = useState(false)
   const [busy, setBusy] = useState(false),
     [stats, display] = useState({ msg: '', percent: 0 }),
@@ -49,9 +50,10 @@ export function useOffline(model: Model) {
   const controller = useRef<AbortController | null>(null)
   const check = async () => {
     setOnline(navigator.onLine)
-    void cachedModel('lecturer')
-      .then(setLecturer)
-      .catch(() => setLecturer(false))
+    if (!desktopTurbo)
+      void cachedModel('lecturer')
+        .then(setLecturer)
+        .catch(() => setLecturer(false))
     void hasSpeakerFiles()
       .then(setSpeaker)
       .catch(() => setSpeaker(false))
@@ -60,7 +62,11 @@ export function useOffline(model: Model) {
       shellReady().catch(() => false),
       ...models.map((m) => cachedModel(m).catch(() => false)),
     ])
-    setAvailable(models.filter((_, i) => saved[i]))
+    setAvailable(
+      models.filter(
+        (name, i) => saved[i] || (desktopTurbo && name === 'turbo'),
+      ),
+    )
     setApp(!!shell)
   }
   useEffect(() => {
@@ -144,8 +150,8 @@ export function useOffline(model: Model) {
     cancelMatch()
     cancel()
   }
-  const saved = available.includes(model)
-  const full = app && saved
+  const saved = (desktopTurbo && model === 'turbo') || available.includes(model)
+  const full = (desktopTurbo || app) && saved
   return {
     app,
     saved,
@@ -186,12 +192,18 @@ export function OfflinePanel({
         <ShieldCheck />
         <div>
           <strong>
-            {s.app ? 'Recorder saved on this device' : 'Saving the recorder…'}
+            {desktopTurbo
+              ? 'Turbo desktop launcher connected'
+              : s.app
+                ? 'Recorder saved on this device'
+                : 'Saving the recorder…'}
           </strong>
           <small>
-            {s.app
-              ? 'You can reopen the app and record without data.'
-              : 'Leave this tab open until setup finishes. If it stays here, open Voxa directly in a regular Chrome tab and reload online.'}
+            {desktopTurbo
+              ? 'Start the launcher each time you need live Turbo. No internet required.'
+              : s.app
+                ? 'You can reopen the app and record without data.'
+                : 'Leave this tab open until setup finishes. If it stays here, open Voxa directly in a regular Chrome tab and reload online.'}
           </small>
         </div>
       </div>
@@ -215,7 +227,9 @@ export function OfflinePanel({
               {m === 'base'
                 ? 'For lectures'
                 : m === 'turbo'
-                  ? 'Saved audio · laptop'
+                  ? desktopTurbo
+                    ? 'Live on this laptop'
+                    : 'Saved audio · laptop'
                   : m === 'small'
                     ? 'Slower · for laptops'
                     : 'Faster on phones'}{' '}
@@ -226,9 +240,11 @@ export function OfflinePanel({
       </div>
       <p>
         {model === 'turbo'
-          ? s.saved
-            ? 'Turbo is saved. Use Transcribe later on a laptop. Select Base or Small for live text.'
-            : 'For saved recordings on a laptop with plenty of memory. Can take much longer than playback. Import the 1.09 GB pack by USB or download once on Wi-Fi.'
+          ? desktopTurbo
+            ? 'Turbo is running on this computer. Keep the launcher open. Live text appears in sections with a delay.'
+            : s.saved
+              ? 'Turbo is saved. Use Transcribe later on a laptop. Select Base or Small for live text.'
+              : 'For saved recordings on a laptop with plenty of memory. Can take much longer than playback. Import the 1.09 GB pack by USB or download once on Wi-Fi.'
           : s.saved
             ? 'The selected model is stored in this browser.'
             : model === 'small'
@@ -237,7 +253,7 @@ export function OfflinePanel({
                 ? 'The model is included in the desktop folder. Loading it uses no internet data.'
                 : 'Use Wi-Fi once or import a model from another device. The recorder also works without a model.'}
       </p>
-      {s.busy ? (
+      {desktopTurbo && model === 'turbo' ? null : s.busy ? (
         <div className="job">
           <div>
             <LoaderCircle className="spin" />
@@ -329,104 +345,116 @@ export function OfflinePanel({
           </div>
         </div>
       )}
-      <div className="installTips">
-        <ShieldCheck />
-        <div>
-          <strong>
-            Lecturer focus · {s.lecturer ? 'Saved offline' : 'optional'}
-          </strong>
-          <small>
-            {s.lecturer
-              ? 'Ready for a voice sample. Only the filter is saved here.'
-              : portable
-                ? 'Use the included voice filter without an internet connection.'
-                : 'Separate overlapping speech with a short sample of the lecturer’s voice. The two files total 21.2 MB.'}
-          </small>
-          <div className="packActions">
-            <button
-              className="link"
-              disabled={lockedNow}
-              onClick={() => s.setup('lecturer')}
-            >
+      {desktopTurbo ? (
+        <p>
+          Lecturer focus is included. Sample the lecturer in the recorder to
+          reduce overlapping voices.
+        </p>
+      ) : (
+        <div className="installTips">
+          <ShieldCheck />
+          <div>
+            <strong>
+              Lecturer focus · {s.lecturer ? 'Saved offline' : 'optional'}
+            </strong>
+            <small>
               {s.lecturer
-                ? 'Verify lecturer filter'
+                ? 'Ready for a voice sample. Only the filter is saved here.'
                 : portable
-                  ? 'Load lecturer filter'
-                  : 'Save lecturer filter'}
-            </button>
-            {s.lecturer ? (
+                  ? 'Use the included voice filter without an internet connection.'
+                  : 'Separate overlapping speech with a short sample of the lecturer’s voice. The two files total 21.2 MB.'}
+            </small>
+            <div className="packActions">
               <button
                 className="link"
                 disabled={lockedNow}
+                onClick={() => s.setup('lecturer')}
+              >
+                {s.lecturer
+                  ? 'Verify lecturer filter'
+                  : portable
+                    ? 'Load lecturer filter'
+                    : 'Save lecturer filter'}
+              </button>
+              {s.lecturer ? (
+                <button
+                  className="link"
+                  disabled={lockedNow}
+                  onClick={async () => {
+                    setSaving(true)
+                    try {
+                      download(
+                        await exportPack('lecturer'),
+                        'Voxa-lecturer.voxa',
+                      )
+                    } catch (e: any) {
+                      s.setProblem(e.message)
+                    } finally {
+                      setSaving(false)
+                    }
+                  }}
+                >
+                  Save filter file
+                </button>
+              ) : (
+                <button
+                  className="link"
+                  disabled={lockedNow}
+                  onClick={() => voiceInput.current?.click()}
+                >
+                  Import filter
+                </button>
+              )}
+            </div>
+            <input
+              hidden
+              type="file"
+              ref={voiceInput}
+              aria-label="Import lecturer filter"
+              accept=".voxa,application/octet-stream"
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                if (f) void s.setup('lecturer', f)
+                e.target.value = ''
+              }}
+            />
+            {s.busy && (
+              <small>
+                {s.stats.msg} {s.stats.percent}%
+              </small>
+            )}
+            {!s.busy && s.stats.msg.startsWith('Lecturer focus') && (
+              <small role="status">{s.stats.msg}</small>
+            )}
+          </div>
+        </div>
+      )}
+      {!desktopTurbo && (
+        <div className="installTips">
+          <Smartphone />
+          <div>
+            <strong>Open from your home screen</strong>
+            <small>
+              In Chrome, choose Install app or Add to Home screen from the menu.
+              On iPhone, use Safari’s Share menu. Check readiness again inside
+              the installed app.
+            </small>
+            {s.canInstall && (
+              <button
+                className="link"
                 onClick={async () => {
-                  setSaving(true)
-                  try {
-                    download(await exportPack('lecturer'), 'Voxa-lecturer.voxa')
-                  } catch (e: any) {
-                    s.setProblem(e.message)
-                  } finally {
-                    setSaving(false)
-                  }
+                  const event = install
+                  install = undefined
+                  await event?.prompt()
+                  void s.check()
                 }}
               >
-                Save filter file
-              </button>
-            ) : (
-              <button
-                className="link"
-                disabled={lockedNow}
-                onClick={() => voiceInput.current?.click()}
-              >
-                Import filter
+                Install Voxa
               </button>
             )}
           </div>
-          <input
-            hidden
-            type="file"
-            ref={voiceInput}
-            aria-label="Import lecturer filter"
-            accept=".voxa,application/octet-stream"
-            onChange={(e) => {
-              const f = e.target.files?.[0]
-              if (f) void s.setup('lecturer', f)
-              e.target.value = ''
-            }}
-          />
-          {s.busy && (
-            <small>
-              {s.stats.msg} {s.stats.percent}%
-            </small>
-          )}
-          {!s.busy && s.stats.msg.startsWith('Lecturer focus') && (
-            <small role="status">{s.stats.msg}</small>
-          )}
         </div>
-      </div>
-      <div className="installTips">
-        <Smartphone />
-        <div>
-          <strong>Open from your home screen</strong>
-          <small>
-            In Chrome, choose Install app or Add to Home screen from the menu.
-            On iPhone, use Safari’s Share menu. Check readiness again inside the
-            installed app.
-          </small>
-          {s.canInstall && (
-            <button
-              className="link"
-              onClick={async () => {
-                const event = install
-                install = undefined
-                await event?.prompt()
-                void s.check()
-              }}
-            >
-              Install Voxa
-            </button>
-          )}
-        </div>
-      </div>
+      )}
       <div className="installTips">
         <ShieldCheck />
         <div>

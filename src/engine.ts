@@ -1,3 +1,4 @@
+import { desktopTurbo, desktopText, stopDesktop } from './desktop'
 import { separate } from './lecturer'
 import { lectureAudio } from './enhance'
 import type { Prefs } from './storage'
@@ -13,6 +14,7 @@ let pending:
     }
   | undefined
 export function cancel() {
+  stopDesktop()
   worker?.terminate()
   worker = undefined
   pending?.reject(Error('Cancelled'))
@@ -25,6 +27,8 @@ export function recognize(
   terms = '',
 ) {
   if (worker && model !== variant) cancel()
+  if (desktopTurbo && model === 'turbo')
+    return audio ? desktopText(audio, terms) : Promise.resolve('')
   if (!worker) {
     variant = model
     worker = new Worker(new URL('./whisper.worker.ts', import.meta.url), {
@@ -136,6 +140,49 @@ export class Live {
   confirmed = ''
   draft = ''
   fallback = false
+  get turbo() {
+    return desktopTurbo && this.prefs.model === 'turbo'
+  }
+  // The native separator and recognizer can process consecutive sections
+  // concurrently. Preserve order and bound all pending work, including stop.
+  private recognition: Promise<void> = Promise.resolve()
+  private queued = 0
+  private sections = 0
+  private queueTurbo(audio: Float32Array) {
+    this.queued += audio.length
+    this.sections++
+    this.show(this.confirmed, '', 'Turbo · transcribing this section…')
+    this.recognition = this.recognition
+      .then(async () => {
+        if (this.failed) return
+        const result = await recognize(
+          'turbo',
+          audio,
+          () => {},
+          this.prefs.lecture ? this.prefs.terms : '',
+        )
+        if (this.failed) return
+        this.confirmed = (this.confirmed + ' ' + result).trim()
+        this.show(
+          this.confirmed,
+          '',
+          this.targeted
+            ? 'Turbo live · Lecturer focus on'
+            : 'Turbo live · listening for the next section',
+        )
+      })
+      .catch(() => {
+        this.failed = true
+        this.show(
+          this.confirmed,
+          '',
+          'Turbo stopped. Keep the launcher open. Audio is still recording.',
+        )
+      })
+      .finally(() => {
+        this.queued -= audio.length
+      })
+  }
   constructor(
     public prefs: Prefs,
     public show: (text: string, draft: string, status: string) => void,
@@ -143,7 +190,7 @@ export class Live {
   ) {}
   push(frame: Float32Array) {
     if (this.closed || this.failed) return
-    if (this.audio.length > 16000 * 60) {
+    if (this.audio.length + this.queued > 16000 * 60) {
       this.failed = true
       this.show(
         this.confirmed,
@@ -162,20 +209,33 @@ export class Live {
   async run() {
     if (this.busy || this.failed) return
     const a = this.audio
+    // Whisper pads even very short input to 30 seconds. Avoid decoding
+    // every pause or incomplete draft. Grow the window if the CPU is busy.
+    const limit =
+      16000 *
+      (this.turbo
+        ? this.queued
+          ? 24
+          : this.sections
+            ? 18
+            : 8
+        : this.targeted
+          ? 8
+          : this.prefs.lecture
+            ? 14
+            : 10)
     const commit =
       this.closed ||
-      a.length >= 16000 * (this.targeted ? 8 : this.prefs.lecture ? 14 : 10) ||
-      (this.quiet > (this.prefs.lecture ? 12000 : 7500) && a.length > 16000)
-    if (this.targeted && !commit) return
+      a.length >= limit ||
+      (this.quiet > (this.prefs.lecture ? 12000 : 7500) &&
+        a.length > (this.turbo ? limit - 48000 : 16000))
+    if ((this.targeted || this.turbo) && !commit) return
     if (
       !a.length ||
       (!commit && a.length - this.last < (this.prefs.lecture ? 48000 : 32000))
     )
       return
-    const end = splitAt(
-        a,
-        this.targeted ? 128000 : this.prefs.lecture ? 224000 : 160000,
-      ),
+    const end = splitAt(a, limit),
       clip = a.slice(0, end)
     if (commit) {
       this.audio = a.slice(end)
@@ -209,6 +269,10 @@ export class Live {
         }
       }
       if (this.failed) return
+      if (this.turbo) {
+        this.queueTurbo(audio)
+        return
+      }
       const result = await recognize(
         this.prefs.model,
         audio,
@@ -251,6 +315,7 @@ export class Live {
       await this.run()
       if (this.busy) await new Promise((r) => setTimeout(r, 90))
     }
+    if (!this.failed) await this.recognition
     return this.confirmed
   }
 }

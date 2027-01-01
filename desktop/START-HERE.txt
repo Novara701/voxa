@@ -1,5 +1,27 @@
 VOXA    |    Offline lecture recorder
 
+LIVE TURBO (optional)
+
+Extract the ZIP and put Voxa-Turbo.voxa beside the launchers. Keep about
+1.1 GB of additional temporary disk space free. Close any other Voxa launcher.
+The Linux x64 package includes its runtime. For Windows x64 and Mac, install
+Node.js 22.12 or newer once before going offline. No package manager or
+internet connection is needed during class.
+
+   Linux x64     ./Voxa-Turbo-Linux
+   Windows x64   Double-click Voxa-Turbo-Windows.cmd
+   Mac           Run ./Voxa-Turbo-Mac from the extracted folder
+
+Keep the launcher open. Use http://127.0.0.1:43873/live on this computer.
+The /live page starts on Whisper Turbo. You should see text in sections
+while the microphone keeps recording. Expect a delay. If text falls behind,
+keep recording and transcribe the saved audio later. Check a short recording
+first. Linux x64 was tested. Windows and Mac Turbo launchers are untested.
+The regular launchers below still work without the optional Turbo pack.
+See runtime/ for runtime license notices.
+
+STANDARD RECORDER
+
 1. Extract the entire ZIP. Keep the app folder next to the launchers.
 2. Start the launcher for this computer. No account, package installation or
    internet connection is needed for recording and English transcription.

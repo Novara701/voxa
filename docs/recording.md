@@ -14,6 +14,13 @@ The optional filter estimates the lecturer’s contribution in each frequency ba
 
 When voices overlap, try the original recording first with noise reduction off. Then try Lecturer focus with a clear sample. Compare the two transcripts against playback before keeping one. The [lecture tests](../lecture-bench/TURBO.md) show why the cleaner recording matters.
 
+## Live Turbo on a laptop
+
+1. Place Voxa-Turbo.voxa in the extracted desktop folder. Close the regular desktop launcher and open the Turbo launcher for your operating system. Wait for the ready message. On the same computer, open [the live recorder](http://127.0.0.1:43873/live) in Chrome. Keep the launcher open. It uses the same library as the regular desktop recorder in that browser profile.
+2. Check **Live transcription** and **Whisper Turbo**. Audio stays on the laptop. During recording, the browser passes short sections to the local launcher. Text appears after each section finishes. It can take tens of seconds to see the first words. For the shortest delay, try recording near the lecturer without Lecturer focus.
+3. If the subject involves Nigerian geography, open **Recording settings → Course terms → Add Nigerian places and languages**. Remove irrelevant names and type in the names and technical terms from your course outline. Clear course terms between classes. This optional list is available on the website too.
+4. For overlapping voices, try **Lecturer focus** with a separate clear voice sample. It adds processing time and can omit words. Check the saved audio. If transcription falls behind, Voxa can stop generating text while continuing to record. Press **Stop** and wait for the last sections before closing the launcher. You can retry from the original audio.
+
 ## Before the first lecture
 
 1. On Wi-Fi, open Voxa in Chrome. Choose **Offline setup → Whisper Base → Save for offline use**. Base is about 79 MB and Tiny about 43 MB. The app, speech runtime, filters and supporting files take about 27 MB uncompressed. The browser may request storage permission. A cancelled download retains completed files.

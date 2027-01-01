@@ -18,9 +18,22 @@ The +15 dB test used the same three background voices mixed at a lower level. We
 
 ### Chrome running offline
 
-We passed the same ten filtered +5 dB clips to the compiled speech worker with the Turbo pack imported and Chrome offline. **Turbo made 31 edits in 177 words (17.5%)**. The [previous Chrome run with Small](LECTURER.md) made 63 (35.6%). The two runtimes produced different words on some clips. For the web app and desktop launcher, the Chrome result is the closer comparison.
+We passed the same ten filtered +5 dB clips to the compiled speech worker with the Turbo pack imported and Chrome offline. **Turbo made 31 edits in 177 words (17.5%)**. The [previous Chrome run with Small](LECTURER.md) made 63 (35.6%). The two runtimes produced different words on some clips. The Chrome run represents the web app and the standard desktop launcher. The optional live launcher uses native CPU inference.
 
 The ten recognition calls took about 16 minutes 32 seconds combined on an Intel Core 5 210H while other jobs were running. This includes loading the model after restarts and excludes the time to filter the audio. The worker uses one WebAssembly thread. The four-thread native CPU test took about 104 seconds for the same audio. Longer chunks, hardware and system load all affect throughput. Use a smaller model for live transcription.
+
+## Using course vocabulary
+
+The earlier [geography list](BROWSER.md) is now an editable option under Recording settings. We used the same 24 Nigerian place and language names on all ten filtered +5 dB clips. Four-thread Turbo made 21 edits instead of 27 in 177 words, or **11.9% instead of 15.3%**. This is a CPU result on short recordings processed one at a time. The list was written with knowledge of the examples, so the gain needs independent validation. It is disabled by default. We left the original scoring rules in place, including differences in how numbers are written.
+
+We also tried stronger voice suppression with the same terms and a native reproduction of the separator. Lowering the minimum gain to 0.12 with a square root mask gave 29 edits (16.4%). A linear mask with a floor of 0.22 gave 30 (16.9%). We kept the existing gentler filter. With the six public lecture excerpts below and three competing voices, a separate African politics vocabulary raised disagreement from 105 to 118 edits (20.9%). We did not include that preset.
+
+From the chrome directory, use the filtered samples prepared below and Node 22.12 or newer to check the optional geography list.
+
+```sh
+VOXA_TERMS=geography node --experimental-strip-types native.mjs ../../Voxa-Turbo.voxa focused
+python3 score.py native-turbo-places-focused.json native-turbo-places-focused-rerun.json
+```
 
 ## University lectures
 

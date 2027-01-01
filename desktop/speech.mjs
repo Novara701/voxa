@@ -47,11 +47,17 @@ async function unpack(path, root) {
   }
 }
 
-export async function withSpeechPack(pack, run) {
+export async function withSpeechPack(
+  pack,
+  run,
+  { threads = 4, requiredModel } = {},
+) {
   const folder = await mkdtemp(join(tmpdir(), 'voxa-speech-'))
   let recognizer
   try {
     const { repo, key } = await unpack(pack, folder)
+    if (requiredModel && key !== requiredModel)
+      throw Error('Choose the Voxa-Turbo.voxa pack.')
     env.allowRemoteModels = false
     env.useFSCache = false
     env.localModelPath = folder + '/'
@@ -59,10 +65,10 @@ export async function withSpeechPack(pack, run) {
       device: 'cpu',
       dtype: 'q8',
       local_files_only: true,
-      session_options: { intraOpNumThreads: 4, interOpNumThreads: 1 },
+      session_options: { intraOpNumThreads: threads, interOpNumThreads: 1 },
     })
-    const recognize = async (audio) => {
-      const { text } = await recognizer(audio, {
+    const recognize = async (audio, prompt) => {
+      const options = {
         ...(key === 'turbo' ? { language: 'english', task: 'transcribe' } : {}),
         return_timestamps: false,
         do_sample: false,
@@ -71,8 +77,20 @@ export async function withSpeechPack(pack, run) {
           220,
           Math.ceil((audio.length / 16000) * 8) + 10,
         ),
+      }
+      const prefix = prompt?.(recognizer.tokenizer)
+      if (!prefix) return (await recognizer(audio, options)).text.trim()
+      const { input_features } = await recognizer.processor(audio)
+      const output = await recognizer.model.generate({
+        inputs: input_features,
+        decoder_input_ids: prefix,
+        ...options,
       })
-      return text.trim()
+      return recognizer.tokenizer
+        .decode(output[0].tolist().slice(prefix.length), {
+          skip_special_tokens: true,
+        })
+        .trim()
     }
     return await run(recognize, key)
   } finally {

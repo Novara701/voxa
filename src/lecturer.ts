@@ -1,4 +1,7 @@
 import { lecturerWeights } from './offline'
+import { desktopFocus, desktopTurbo } from './desktop'
+let nativeReference: Float32Array | undefined,
+  nativeRequest: AbortController | undefined
 let worker: Worker | undefined,
   seq = 0,
   ready = false
@@ -12,6 +15,9 @@ let pending:
     }
   | undefined
 export function forgetLecturer() {
+  nativeRequest?.abort()
+  nativeReference?.fill(0)
+  nativeReference = undefined
   worker?.terminate()
   worker = undefined
   ready = false
@@ -35,6 +41,13 @@ export async function enrollLecturer(
   signal: AbortSignal,
 ) {
   forgetLecturer()
+  if (desktopTurbo) {
+    signal.throwIfAborted()
+    if (reference.length < 32000)
+      throw Error('Choose at least two seconds of clear speech.')
+    nativeReference = reference.slice(0, 80000)
+    return
+  }
   const weights = await lecturerWeights()
   signal.throwIfAborted()
   const w = (worker = new Worker(
@@ -80,6 +93,19 @@ export async function separate(
   audio: Float32Array,
   progress?: (v: number) => void,
 ) {
+  if (nativeReference) {
+    if (nativeRequest) throw Error('Voice filter busy.')
+    const ctrl = (nativeRequest = new AbortController())
+    const timeout = setTimeout(() => ctrl.abort(), 90000)
+    try {
+      const audioOut = await desktopFocus(nativeReference, audio, ctrl.signal)
+      progress?.(1)
+      return audioOut
+    } finally {
+      clearTimeout(timeout)
+      nativeRequest = undefined
+    }
+  }
   if (!ready) throw Error('Choose the lecturer again.')
   const out = await send({ audio }, progress)
   // Skip a section only if the separator reports essentially no target speech.

@@ -1814,3 +1814,16 @@ header > .link {
     gap: 8px;
   }
 }
+
+.liveHint {
+  margin: 4px auto 12px;
+  max-width: 42rem;
+  text-align: center;
+  color: var(--mute);
+  font-size: .88rem;
+}
+.course .link {
+  margin-top: 8px;
+  font-size: .86rem;
+  text-align: left;
+}

@@ -9,6 +9,11 @@ if (
   tests.some((t) => !['focused', 'close', 'crowd'].includes(t))
 )
   throw Error('Supply a .voxa speech pack followed by focused, close or crowd.')
+const usePlaces = process.env.VOXA_TERMS === 'geography'
+const prompt = usePlaces ? await import('../../src/terms.ts') : null
+const places = usePlaces
+  ? (await import('../../src/vocabulary.ts')).geography
+  : ''
 function read(kind, i) {
   const file = 'classroom/' + kind + i
   if (kind === 'focused') {
@@ -35,11 +40,17 @@ await withSpeechPack(pack, async (recognize, model) => {
     for (let i = 0; i < 10; i++) {
       const audio = read(kind, i)
       const start = Date.now()
-      const text = await recognize(audio)
+      const text = await recognize(
+        audio,
+        prompt
+          ? (tokenizer) =>
+              prompt.coursePrompt(tokenizer, places, model === 'turbo')
+          : undefined,
+      )
       results.push({ i, kind, text, ms: Date.now() - start })
     }
     writeFileSync(
-      'native-' + model + '-' + kind + '-rerun.json',
+      'native-' + model + (usePlaces ? '-places-' : '-') + kind + '-rerun.json',
       JSON.stringify(results, null, 2) + '\n',
     )
   }

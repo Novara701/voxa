@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+pack=${1:-Voxa-Turbo.voxa}
+if [ ! -f "$pack" ] && [ -f "../$pack" ]; then pack="../$pack"; fi
+if [ ! -f "$pack" ]; then
+  echo 'Put Voxa-Turbo.voxa beside this launcher and open it again.'
+  exit 1
+fi
+if [ -x ./runtime/node ]; then runtime=./runtime/node; else runtime=node; fi
+exec "$runtime" ./desktop/live.bundle.mjs "$pack" ./app

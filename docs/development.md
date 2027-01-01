@@ -10,9 +10,17 @@ After changing a worker or a model manifest, check a clean install and an upgrad
 
 ## Desktop build
 
-Once you have built or received a desktop bundle, follow [START-HERE](../desktop/START-HERE.txt). This uses a loopback-only Go server and bundled local Whisper models. It opens the app on the same computer without a hosted login. The web and desktop editions have separate libraries. The desktop archive omits optional Whisper Small, Whisper Turbo and WavLM.
+Once you have built or received a desktop bundle, follow [START-HERE](../desktop/START-HERE.txt). The standard recorder uses a loopback-only Go server and bundled local Whisper models. It opens the app on the same computer without a hosted login. The web and desktop editions have separate libraries. The desktop archive omits optional Whisper Small, Whisper Turbo and WavLM.
 
 To reproduce the folder, build the web app first, install Go and run `node desktop/build.mjs`. Use an empty destination path that does not yet exist. The script fetches and verifies the free weights once. For a disconnected build with dependencies and weights already available, set VOXA_MODELS_DIR to the directory containing Xenova/whisper-{base,tiny}.en and saynaai/doom-v1/onnx. The default model cache is the project’s models folder. The four launchers are unsigned. Only Linux x64 has been run here.
+
+### Add the live launcher
+
+Run `npm run desktop:turbo -- portable` after the regular desktop build. Substitute your build directory if you used another name. The live packaging step copies the native CPU bindings for Linux x64, Windows x64 and macOS x64/arm64. On Linux x64, a Node distribution with the license file one level above its bin directory is bundled automatically. For a different layout set VOXA_NODE_LICENSE to the matching license file. A machine without a bundled runtime needs Node.js 22.12 or newer on its path.
+
+The packager verifies the ONNX Runtime 1.21.0 notices from Microsoft. To build disconnected, set VOXA_NOTICES_DIR to a prior bundle’s runtime directory containing ORT-LICENSE.txt and ORT-NOTICES.txt. The separate 1.09 GB Voxa-Turbo.voxa file can be exported under Offline setup. Place it beside the launchers. Nothing is downloaded by the live launcher.
+
+The Node launcher binds to 127.0.0.1 on port 43873. Its uncached /live page gets a fresh session token. Audio requests require that token, the same origin and bounded mono 16 kHz float samples. No external service is involved. The browser holds the short reference in memory and sends it with each focus request. The launcher clears the embedding after processing. A separate decoder process keeps Turbo loaded while the next section passes through the filter. The capture queue stops accepting speech if over a minute of audio is waiting. Audio recording continues. A failed or cancelled transcript may be incomplete.
 
 ## Local CPU transcription
 

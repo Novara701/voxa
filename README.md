@@ -40,15 +40,21 @@ If several people need the same model, download it once. Use **Save model file**
 | Whisper Tiny | 43 MB | Live text falls behind on your phone |
 | Whisper Base | 79 MB | A good starting point for most classes |
 | Whisper Small | 251 MB | You have a laptop and can transcribe after class |
-| Whisper Turbo | 1.09 GB | Saved lectures on a laptop with spare memory. Processing can take much longer than playback. |
+| Whisper Turbo | 1.09 GB | Live sections with the Turbo desktop launcher, or saved recordings in the web app |
 
 **Keep a copy of important recordings.** The web app stores your library in the current browser profile. Clearing site data can erase it. A different device or web address opens a separate library.
+
+## Live Turbo on a laptop
+
+Extract the [desktop build](docs/development.md#desktop-build), place Voxa-Turbo.voxa beside the launchers and open the Turbo launcher for your system. Choose **Live transcription** and keep the launcher running. It uses the computer’s CPU and the same offline model pack as the web app. Speech appears in sections with a delay. Try a short recording first. If the computer falls behind, keep recording and finish from the saved audio.
+
+The hosted app still uses Turbo for saved audio. Use Base or Tiny for live text there. The hosted and desktop libraries are separate.
 
 ## When other people are talking
 
 With the lecturer’s permission, take a five-second sample of their voice while the room is quiet. **Lecturer focus** uses that sample to reduce competing voices. The optional filter is about 21 MB. It can miss words, so Voxa keeps the original audio and lets you compare transcripts.
 
-On ten Nigerian English clips mixed with three competing voices, switching from Small to Turbo with Lecturer focus reduced word error rate from **35.6% to 17.5%** in offline Chrome. A separate four-thread CPU run reached 15.3%. The same speakers were easier to understand when their voices were louder than the conversations around them. [See the measurements](lecture-bench/TURBO.md), including two public lectures and the limits of simulated classroom noise.
+On ten Nigerian English clips mixed with three competing voices, switching from Small to Turbo with Lecturer focus reduced word error rate from **35.6% to 17.5%** in offline Chrome. A separate four-thread CPU run reached 15.3%. Adding a list of Nigerian places and languages brought the CPU result to 11.9%. We developed that list on the same examples, so real classes may give different results. [See the measurements](lecture-bench/TURBO.md), including two public lectures and the limits of simulated classroom noise.
 
 ## Languages and tools
 

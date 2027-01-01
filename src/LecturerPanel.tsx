@@ -1,3 +1,4 @@
+import { desktopTurbo } from './desktop'
 import { useEffect, useRef, useState } from 'react'
 import {
   Mic,
@@ -264,10 +265,11 @@ export function LecturerPanel({
         </div>
       )}
       <small>
-        Experimental. Filtering can remove words or let students through. It can
-        run slower than the recording. For long classes, choose Transcribe
-        later. On a laptop, try Whisper Turbo and compare the results with focus
-        on and off.
+        Filtering can remove words or let students through.{' '}
+        {desktopTurbo
+          ? 'Live sections take longer with focus on. Keep the launcher open.'
+          : 'For long classes, choose Transcribe later.'}{' '}
+        Compare the results with focus on and off.
       </small>
       {issue && (
         <p role="alert" className="setupError">

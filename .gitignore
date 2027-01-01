@@ -32,3 +32,4 @@ lecture-bench/chrome/route.mjs
 lecture-bench/chrome/*-rerun.json
 lecture-bench/browser/
 lecture-bench/additional/
+desktop/live.bundle.mjs
